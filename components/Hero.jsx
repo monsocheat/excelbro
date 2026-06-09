@@ -15,7 +15,7 @@ export default function Hero() {
           និងវីដេអូខ្លីៗ
         </h1>
         <p className="text-sm text-gray-500 text-base mb-8">
-          រូបមន្ត · មុខងារ · ផ្លូវវែង · អត្ថបទ
+          រូបមន្ត · មុខងារ · បូតុងរហ័ស · អត្ថបទ
         </p>
 
         {/* Search bar */}
