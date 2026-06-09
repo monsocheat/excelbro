@@ -5,7 +5,7 @@ export const metadata = { title: 'អំពីយើង | Excel-bro ខ្មែ
 export default function AboutPage() {
     return (
         <PageShell breadcrumb={[{ label: 'អំពីយើង'}]}>
-            <div className="py-12 px-4">
+            <div className="py-5 px-4">
                 <div className="max-w-2xl mx-auto">
                     <span className="tag mb-3 inline-block">អំពីយើង</span>
                     <h1 className="text-2xl font-bold text-gray-900 mb-6">អំពី Excel-bro ភាសារខ្មែរ</h1>

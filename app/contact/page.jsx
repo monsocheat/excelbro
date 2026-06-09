@@ -8,7 +8,7 @@ export default function ContactPage() {
 
     return (
         <PageShell breadcrumb={[{label: 'ទំនាក់ទំនង'}]}>
-            <div className="py-12 px-4">
+            <div className="py-5 px-4">
                 <div className="max-w-3xl mx-auto">
                     <span className="tag mb-3 mx-auto">ទំនាក់ទំនង</span>
                     <h1 className="text-2xl font-bold text-gray-900 mb-2">ទំនាក់ទំនងមកយើង</h1>
@@ -19,7 +19,7 @@ export default function ContactPage() {
                         submitted ? (
                             <div className="bg-brand/5 border border-brand/20 rounded-xl p-6 text-center">
                                 <div className="text-2xl mb-2">✅</div>
-                                <h2 className="text-base font-semibold text-gray-900 mb-1">អរគុណ!</h2>
+                                <h2 className="text-base font-semibold text-gray-900 mb-1">សូមអរគុណ!</h2>
                                 <p className="text-sm text-gray-500">យើងនឹងឆ្លើយតបក្នុងរយៈពេល ២-៣ ថ្ងៃ ។</p>
                             </div>
                         ) : (
