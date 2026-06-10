@@ -26,8 +26,9 @@
 
 import Link from "next/link"
 import LinK from "next/link"
+import Image from "next/image"
 
-export default function DetailPage({ tag, title, description, section = [], relatedLink = [] }){
+export default function DetailPage({ tag, title, description, sections = [], relatedLinks = [] }){
     return(
         <div className="py-10 px-4">
             <div className="max-w-3xl mx-auto">
@@ -41,7 +42,7 @@ export default function DetailPage({ tag, title, description, section = [], rela
                 
                 {/* {Section} */}
                 {
-                    section.map((section, i) =>(
+                    sections.map((section, i) =>(
                         <div key={i} className="mb-8">
                             {
                                 section.heading && (
@@ -61,6 +62,38 @@ export default function DetailPage({ tag, title, description, section = [], rela
                                         {section.code}
                                     </div>
                                 )
+                            }
+                            
+                            {/* 1 image with full width */}
+                            {
+                                section.image && (
+                                    <div className="my-4">
+                                        <Image
+                                            src={section.image}
+                                            alt={section.imageAlt || section.heading}
+                                            width={1000}
+                                            height={600}
+                                            className="rounded-lg border border-gray-200 w-full h-auto"
+                                        />
+                                    </div>
+                                )
+                            }
+                            {/* multiple images (screenshot or galary) */}
+                            {
+                                section.images && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                                    {section.images.map((img, i) => (
+                                    <div key={i} className="relative w-full h-[250px]">
+                                        <Image
+                                        src={img}
+                                        alt={`${section.heading} ${i + 1}`}
+                                        fill
+                                        className="object-contain rounded-lg border"
+                                        />
+                                    </div>
+                                    ))}
+                                </div>
+                                )                                           
                             }
                             {
                                 section.list && (
@@ -82,12 +115,12 @@ export default function DetailPage({ tag, title, description, section = [], rela
 
                 {/* Related links */}
                 {
-                    relatedLink.length > 0 && (
+                    relatedLinks.length > 0 && (
                         <div className="mt-10 pt-6 border-t border-gray-200">
                             <h2 className="text-base font-semibold text-gray-900 mb-4">មើលផងដែរ</h2>
                             <div className="flex flex-col gap-2">
                                 {
-                                    relatedLink.map((link) =>(
+                                    relatedLinks.map((link) =>(
                                         <Link
                                             key={link.href}
                                             href={link.href}
