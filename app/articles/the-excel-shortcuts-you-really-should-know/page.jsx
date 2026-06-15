@@ -5,7 +5,7 @@ export const metadata = { title: 'ផ្លូវវែង Excel ដែលអ្
 
 export const articleMeta = {
   tag: 'រូបមន្ត',
-  description: '',
+  description: 'មគ្គុទ្ទេសក៍ស្ដីពីបូតុងរហ័ស Excel ដែលមានប្រយោជន៍ច្រើនបំផុត សម្រាប់ Windows និង Mac ។',
 }
 
 export default function Page() {
@@ -13,18 +13,18 @@ export default function Page() {
     <PageShell breadcrumb={[{ label: 'អត្ថបទ', href: '/articles' }, { label: 'ផ្លូវវែង Excel' }]}>
       <DetailPage
         tag="ផ្លូវវែង"
-        title="ផ្លូវវែង Excel ដែលអ្នកគួរដឹង"
-        description="មគ្គុទ្ទេសក៍ស្ដីពីផ្លូវវែង Excel ដែលមានប្រយោជន៍ច្រើនបំផុត សម្រាប់ Windows និង Mac ។"
+        title="បូតុងរហ័ស (Excel Shortcut) ដែលអ្នកគួរដឹង"
+        description="បូតុងរហ័ស Excel ដែលមានប្រយោជន៍ច្រើនបំផុត សម្រាប់ Windows និង Mac ។"
         sections={[
-          { heading: 'ផ្លូវវែងសំខាន់ — ឯកសារ', list: ['Ctrl+N — ឯកសារថ្មី', 'Ctrl+O — បើកឯកសារ', 'Ctrl+S — រក្សាទុក', 'Ctrl+W — បិទ', 'Ctrl+Z — Undo', 'Ctrl+Y — Redo'] },
-          { heading: 'ផ្លូវវែង — ការរុករក', list: ['Ctrl+Home — ទៅក្រឡា A1', 'Ctrl+End — ទៅក្រឡាចុងក្រោយ', 'Ctrl+Arrow — ផ្លាស់ទីទៅ edge', 'Ctrl+G — Go To', 'F5 — Go To dialog'] },
-          { heading: 'ផ្លូវវែង — ការជ្រើសរើស', list: ['Ctrl+A — ជ្រើសរើសទាំងអស់', 'Ctrl+Shift+End — ជ្រើសរើសទៅចុង', 'Shift+F8 — Add to selection', 'Ctrl+Space — ជ្រើសរើសជួរឈរ', 'Shift+Space — ជ្រើសរើសជួរដេក'] },
-          { heading: 'ផ្លូវវែង — រូបមន្ត', list: ['F2 — Edit cell', 'F4 — Toggle absolute/relative', 'Ctrl+` — Show formulas', 'Alt+= — AutoSum', 'Ctrl+Enter — Fill selection'] },
-          { heading: 'ផ្លូវវែង — ការធ្វើទ្រង់ទ្រាយ', list: ['Ctrl+B — Bold', 'Ctrl+I — Italic', 'Ctrl+U — Underline', 'Ctrl+1 — Format Cells dialog', 'Alt+H+H — Fill color'] },
+          { heading: 'បូតុងរហ័សសំខាន់ — ឯកសារ', list: ['Ctrl+N — បើកឯកសារថ្មី', 'Ctrl+O — បើកឯកសារ', 'Ctrl+S — រក្សាទុក', 'Ctrl+W — បិទ', 'Ctrl+Z — Undo', 'Ctrl+Y — Redo'] },
+          { heading: 'បូតុងរហ័ស — ការរុករក', list: ['Ctrl+Home — ទៅក្រឡា A1', 'Ctrl+End — ទៅក្រឡាចុងក្រោយ', 'Ctrl+Arrow — ផ្លាស់ទីទៅ edge', 'Ctrl+G — Go To', 'F5 — Go To dialog'] },
+          { heading: 'បូតុងរហ័ស — ការជ្រើសរើស', list: ['Ctrl+A — ជ្រើសរើសទាំងអស់', 'Ctrl+Shift+End — ជ្រើសរើសទៅចុង', 'Shift+F8 — Add to selection', 'Ctrl+Space — ជ្រើសរើសជួរឈរ', 'Shift+Space — ជ្រើសរើសជួរដេក'] },
+          { heading: 'បូតុងរហ័ស — រូបមន្ត', list: ['F2 — Edit cell', 'F4 — Toggle absolute/relative', 'Ctrl+` — Show formulas', 'Alt+= — AutoSum', 'Ctrl+Enter — Fill selection'] },
+          { heading: 'បូតុងរហ័ស — ការធ្វើទ្រង់ទ្រាយ', list: ['Ctrl+B — Bold', 'Ctrl+I — Italic', 'Ctrl+U — Underline', 'Ctrl+1 — Format Cells dialog', 'Alt+H+H — Fill color'] },
         ]}
         relatedLinks={[
-          { href: '/shortcuts', label: 'ផ្លូវវែង Excel ទាំងអស់' },
-          { href: '/videos/shortcuts-for-excel-tables', label: 'វីដេអូ: ផ្លូវវែងតារាង Excel' },
+          { href: '/shortcuts', label: 'បូតុងរហ័ស Excel ទាំងអស់' },
+          { href: '/videos/shortcuts-for-excel-tables', label: 'វីដេអូ: បូតុងរហ័សតារាង Excel' },
           { href: '/articles', label: 'មើលអត្ថបទទាំងអស់' },
         ]}
       />

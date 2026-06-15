@@ -33,13 +33,13 @@ export default function ListingPage ({ title, description, tag, items}) {
                 </div>
 
                 {/** Items Grid */}
-                <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {
                         items.map((item) =>(
                             <Link 
                                 key={item.href}
                                 href={item.href}
-                                className='card group flex flex-col gap-2 hover:shadow-sm'
+                                className='card group flex flex-col gap-2 hover:shadow-sm hover:bg-gray-50'
                             >
                                 {item.tag && <span className='tag self-start'>{item.tag}</span>}
                                 <h3 className='text-sm font-semibold text-gray-900 group-hover:text-brand transition-colors leading-snug'>
