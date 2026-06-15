@@ -1,5 +1,6 @@
 import { promises as fs } from 'fs'
 import path from 'path'
+// import getArticles from "../../lib/functions/getArticles"
 import PageShell from "../../components/PageShell"
 import ArticleRow from "../../components/ArticleRow"
 
@@ -12,11 +13,13 @@ async function getArticles() {
       .filter(e => e.isDirectory())
       .map(async (folder) => {
         const mod = await import(`./${folder.name}/page.jsx`)
+
         return {
           href: `/articles/${folder.name}`,
-          title: mod.metadata?.title?.replace(' | Exceljet ខ្មែរ', '') ?? folder.name,
+          title: mod.metadata?.title?.replace(' | Excel-bro ភាសារខ្មែរ', '') ?? folder.name,
           tag: mod.articleMeta?.tag ?? 'អត្ថបទ',
           description: mod.articleMeta?.description ?? '',
+         
         }
       })
   )

@@ -76,6 +76,26 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     </div>
                                 )
                             }
+                                {/* warning usage::
+                                    {  
+                                        warning: {
+                                            title: "ប្រុងប្រយ័ត្ន",
+                                            content: "ការប្រើ Array Formula លើទិន្នន័យធំៗអាចធ្វើឱ្យ Workbook ដំណើរការយឺត។"
+                                        }
+                                    } 
+                                 */}
+                            {
+                                section.warning && (
+                                    <div className="my-6 border-l-4 border-red-600 bg-red-50 p-4 rounded-r-lg">
+                                    <div className="font-semibold text-red-800 mb-1">
+                                        ⚠️ {section.warning.title}
+                                    </div>
+                                    <div className="text-red-700 text-sm">
+                                        {section.warning.content}
+                                    </div>
+                                    </div>
+                                )
+                            }
                             
                             {/* 1 image with full width */}
                             {
@@ -83,7 +103,7 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     <div className="my-4">
                                         <Image
                                             src={section.image}
-                                            alt={section.imageAlt || section.heading}
+                                            alt={section.title || section.heading}
                                             width={1000}
                                             height={600}
                                             className="rounded-lg border border-gray-200 w-full h-auto"
@@ -99,7 +119,7 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     <div key={i} className="relative w-full h-[250px]">
                                         <Image
                                         src={img}
-                                        alt={`${section.heading} | ${section.title} ${i + 1}`}
+                                        alt={`${section.heading || section.title} ${i + 1}`}
                                         fill
                                         className="object-contain rounded-lg border"
                                         />
@@ -148,6 +168,54 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                         </li>
                                     ))}
                                     </ul>
+                                )
+                            }
+                            {/* Table section */}
+                            {/* usage of table secion::
+                            {
+                                table: {
+                                    headers: ["Function", "Purpose", "Excel Version"],
+                                    rows: [
+                                    ["FILTER", "Filter data", "365"],
+                                    ["SORT", "Sort data", "365"],
+                                    ["UNIQUE", "Remove duplicates", "365"]
+                                    ]
+                                }
+                            }
+                             */}
+                            {
+                                section.table && (
+                                    <div className="overflow-x-auto my-6">
+                                    <table className="w-full border-collapse border border-gray-300">
+                                        <thead>
+                                        <tr className="bg-gray-100">
+                                            {section.table.headers.map((header, i) => (
+                                            <th
+                                                key={i}
+                                                className="border border-gray-300 px-4 py-2 text-left"
+                                            >
+                                                {header}
+                                            </th>
+                                            ))}
+                                        </tr>
+                                        </thead>
+
+                                        <tbody>
+                                        {section.table.rows.map((row, i) => (
+                                            <tr key={i}>
+                                            {row.map((cell, j) => (
+                                                <td
+                                                key={j}
+                                                className="border border-gray-300 px-4 py-2"
+                                                >
+                                                {cell}
+                                                </td>
+                                            ))}
+                                            </tr>
+                                        ))}
+                                        </tbody>
+                                    </table>
+                                    </div>
                                 )
                             }
                         </div>

@@ -42,7 +42,7 @@ export default function Page() {
             code: `={1;2;3;4;5}  // អារេ ជួរឈរ array vertical`
           },
           { 
-            heading:`ប្រភេទនៃ Array`,
+            
             title: `អារេ ជួរឈរ array vertical និង អារេ ជួរដេក array horizontal`,
             images: [`/images/Horizontal Array.png`,`/images/vertical Array.png`]
           },
@@ -62,7 +62,7 @@ export default function Page() {
                 title: `One-Dimensional Array (អារេមួយវិមាត្រ)៖`,
                 description: `ជាបណ្តុំទិន្នន័យដែលមានតែមួយជួរ ជាជួរឈរ (Vertical)
                               ឬជួរដេក (Horizontal)។`,
-                example: `A1:C5`,
+                example: `A1:A5`,
               },
               {
                 title: `Two-Dimensional Array (អារេពីរវិមាត្រ)៖`,
@@ -74,16 +74,43 @@ export default function Page() {
             // code: '={1,2,3,4,5}  // array horizontal\n={1;2;3;4;5}  // array vertical' 
           },
 
-          { heading: 'Dynamic Array Formula (Excel 365)', code: '=FILTER(A2:C10, B2:B10="Apple")\n=SORT(A2:A20)\n=UNIQUE(A2:A50)' ,
-            image: `/images/Aarry example 1.png`
+          { heading: 'Dynamic Array Formula (Excel 365)', code: '=FILTER(A2:C10, B2:B10="Apple")' ,
+            image: `/images/Aarry example 1.png`,
+          },
+
+          {
+            title: 'sort array example',
+            code:'=SORT(A2:A20)',
+            image: '/images/sort.png'
+          },
+          {
+            title: 'unique array example',
+            code:'=UNIQUE(A2:B10)',
+            image: '/images/unique array example.png'
           },
           { heading: 'ចំណុចសំខាន់', list: [
             'Excel 365 គាំទ្រ Dynamic Arrays ដោយស្វ័យប្រវត្តិ',
-            'Excel 2019 ចាស់ ត្រូវការ Ctrl+Shift+Enter',
-            'Arrays ផ្សព្វផ្សាយ (spill) ទៅក្រឡាជាប់ដោយស្វ័យប្រវត្តិ',
+            'Excel 2019 ចុះក្រោម ចាំបាច់ត្រូវចុច Ctrl+Shift+Enter',
+            'Arrays បង្កើត (spill) ទៅក្រឡាបន្ទាប់ដោយស្វ័យប្រវត្តិ',
             'ប្រើ # (spill operator) ដើម្បីយោង spill range',
           ]},
+          {
+            warning: {
+              title: "ប្រុងប្រយ័ត្ន",
+              content: "ការប្រើ Array Formula លើទិន្នន័យធំៗអាចធ្វើឱ្យ Workbook ដំណើរការយឺត។"
+            }
+          },
           { heading: 'Spill Reference', code: '=SUM(A1#)  // បូកទិន្នន័យ spill ទាំងអស់' },
+          {
+            table: {
+              headers: ["ឈ្មោះមុខងារ", "ទម្រង់រូបមន្ត (Syntax)","មុខងារចម្បង", "Excel Version"],
+              rows: [
+                ["=FILTER()", `=FILTER(A2:C100,B2:B100="ភ្នំពេញ")`,`ចម្រាញ់ទិន្នន័យយកតែជួរដេកណាដែលត្រូវនឹងលក្ខខណ្ឌដែលចង់បាន។`, "365"],
+                ["=SORT()", `=SORT(A2:B100, 1, 1)`,`តម្រៀបទិន្នន័យពីតូចទៅធំឬពីធំទៅតូចដោយស្វ័យប្រវត្តតាមរូបមន្ត។`, "365"],
+                ["=UNIQUE()",`=UNIQUE(A2:A100)`, `ទាញយកតែតម្លៃដែលមិនច្រំដែល (Unique values) ពីតារាងមកបង្ហាញ។`, "365"]
+              ]
+            }
+          }
         ]}
         relatedLinks={[
           { href: '/formulas/combine-data-in-multiple-worksheets', label: 'រួមបញ្ចូលទិន្នន័យពីសន្លឹកជាច្រើន' },
