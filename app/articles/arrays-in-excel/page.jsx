@@ -5,6 +5,7 @@ import DetailPage from '../../../components/DetailPage'
 
 export const metadata = { title: 'Array ក្នុង Excel | Excel-bro ភាសារខ្មែរ' }
 
+
 export const articleMeta = {
   tag: 'រូបមន្ត',
   description: 'ការណែនាំអំពី arrays ក្នុង Excel ដើម្បីដោះស្រាយបញ្ហាស្មុគ្រស្មាញ ។',
@@ -26,20 +27,56 @@ export default function Page() {
                   ក្នុងអត្ថបទនេះនឹងនាំអ្នកមកស្វែងយល់​បន្ថែម ឲ្យបានស៊ីជំរៅអំពីអ្វីទៅ Arrayរបៀបប្រើប្រាស់ និងអត្ថប្រយោជន៍ដ៏អស្ចារ្យរបស់វា ក្នុងការងារប្រចាំថ្ងៃ ។` 
           },
 
-          { heading: `តើអ្វីទៅ ជា​ Array នៅក្នុង Excel?`, 
-            text: `Array គឺជាបន្ទាត់ ឬជួរឈរ (ឬទាំងពីរ) នៃតម្លៃ ដែល Excel ដំណើរការក្នុងពេលតែមួយ។ Arrays ធ្វើឱ្យអ្នករូបមន្ត ធ្វើការដែលធ្វើមិនបានដោយរូបមន្តធម្មតា។` ,
-            image:'/images/example.jpg',
-            images:[
-              '/images/example.jpg',
-              '/images/example.jpg',
-              '/images/example.jpg'
+          { heading: `១.តើអ្វីទៅ ជា​ Array នៅក្នុង Excel?`, 
+            text: `ជាទូទៅ នៅក្នុងការប្រើប្រាស់ Excel ដោយមូលដ្ឋាន យើងតែងតែធ្វើការជាមួយ «ក្រឡាទិន្នន័យទោល» (Single Cell)
+                  ដែលមានន័យថារូបមន្តមួយ គណនាសម្រាប់តែក្រឡាមួយប៉ុណ្ណោះ។ ប៉ុន្តែសម្រាប់ Array វាគឺជា
+                  «បណ្តុំនៃតម្លៃទិន្នន័យ» ដែលត្រូវបានរៀបចំជាជួរដេក (Rows) ឬជាជួរឈរ (Columns) ឬទាំងពីររួមគ្នា (Two-
+                  dimensional)។` ,
+          },
+          { 
+            text: `ដូចគ្នានេះដែរ Array Formula គឺជារូបមន្តពិសេសមួយដែលអាចអនុវត្តការគណនាជាច្រើនលើសំណុំទិន្នន័យ (Array)
+                  មួយ ឬច្រើន ហើយវាអាចផ្តល់លទ្ធផលមកវិញជាតម្លៃទោល ឬជាតម្លៃច្រើនក្នុងពេលតែមួយ (Spill range)។` ,
+            code: `={1,2,3,4,5}  // អារេ ជួរដេក array horizontal`
+          },
+          {
+            code: `={1;2;3;4;5}  // អារេ ជួរឈរ array vertical`
+          },
+          { 
+            heading:`ប្រភេទនៃ Array`,
+            title: `អារេ ជួរឈរ array vertical និង អារេ ជួរដេក array horizontal`,
+            images: [`/images/Horizontal Array.png`,`/images/vertical Array.png`]
+          },
+
+          { note: {
+            title: "ចំណាំ៖",
+            text: `នៅក្នុង Excel Versionចាស់ (Excel 2019 ចុះក្រោម) ដើម្បីបង្កើត Array Formula
+            អ្នកត្រូវចុចគ្រាប់ចុច Ctrl + Shift + Enter រួមគ្នា ទើបទទួលបានរូបមន្តដែលមានសញ្ញាគ្នាបបិទបើក «{ }»។
+            ប៉ុន្តែនៅក្នុង Excel 365 និងកំណែទម្រង់ថ្មីៗ មុខងារ Dynamic Arrays ត្រូវបានដាក់បញ្ចូល
+            ហើយអនុញ្ញាតឱ្យយើងសរសេររូបមន្តធម្មតានៅក្នុងគ្នាបបិទបើក «{ }» ហើយចុច Enter នោះលទ្ធផលពង្រាយតាមក្រឡា (Spill)
+            ដោយស្វ័យប្រវត្ត។ ហើយវាអាចគណនាជួរទាំងអស់ ក្នុងពេលតែមួយ ហើយធ្វើការពង្រាយទិន្នន័យតាមក្រឡា (Spill) ។` ,}
+          },
+          
+          { heading: '២. ប្រភេទនៃ Array នៅក្នុង Excel', 
+            fancyList: [
+              {
+                title: `One-Dimensional Array (អារេមួយវិមាត្រ)៖`,
+                description: `ជាបណ្តុំទិន្នន័យដែលមានតែមួយជួរ ជាជួរឈរ (Vertical)
+                              ឬជួរដេក (Horizontal)។`,
+                example: `A1:C5`,
+              },
+              {
+                title: `Two-Dimensional Array (អារេពីរវិមាត្រ)៖`,
+                description:`ជាបណ្តុំទិន្នន័យដែលមានទាំងជួរឈរនិងជួរដេករួមគ្នាច្រើនជួរ
+                            មានលក្ខណៈដូចជាតារាងមួយ។`,
+                example:`A1:C5`,
+              }
             ]
+            // code: '={1,2,3,4,5}  // array horizontal\n={1;2;3;4;5}  // array vertical' 
           },
 
-          { heading: 'Array ស្ថិត (Static Array)', code: '={1,2,3,4,5}  // array horizontal\n={1;2;3;4;5}  // array vertical' 
+          { heading: 'Dynamic Array Formula (Excel 365)', code: '=FILTER(A2:C10, B2:B10="Apple")\n=SORT(A2:A20)\n=UNIQUE(A2:A50)' ,
+            image: `/images/Aarry example 1.png`
           },
-
-          { heading: 'Dynamic Array Formula (Excel 365)', code: '=FILTER(A2:C10, B2:B10="Apple")\n=SORT(A2:A20)\n=UNIQUE(A2:A50)' },
           { heading: 'ចំណុចសំខាន់', list: [
             'Excel 365 គាំទ្រ Dynamic Arrays ដោយស្វ័យប្រវត្តិ',
             'Excel 2019 ចាស់ ត្រូវការ Ctrl+Shift+Enter',

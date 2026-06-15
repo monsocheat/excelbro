@@ -63,6 +63,19 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     </div>
                                 )
                             }
+
+                            {
+                                section.note && (
+                                    <div className="my-6 border-l-4 border-green-700 bg-gray-100 p-4">
+                                    <span className="font-bold text-green-800">
+                                        {section.note.title}:
+                                    </span>
+                                    <span className="ml-2 text-gray-700">
+                                        {section.note.text}
+                                    </span>
+                                    </div>
+                                )
+                            }
                             
                             {/* 1 image with full width */}
                             {
@@ -86,7 +99,7 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     <div key={i} className="relative w-full h-[250px]">
                                         <Image
                                         src={img}
-                                        alt={`${section.heading} ${i + 1}`}
+                                        alt={`${section.heading} | ${section.title} ${i + 1}`}
                                         fill
                                         className="object-contain rounded-lg border"
                                         />
@@ -95,6 +108,8 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                 </div>
                                 )                                           
                             }
+
+                            {/* normal list */}
                             {
                                 section.list && (
                                     <ul className="flex flex-col gap-2 mt-3">
@@ -106,6 +121,32 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                                 </li>
                                             ))
                                         }
+                                    </ul>
+                                )
+                            }
+
+                            {/* Fancy list */}
+                            {
+                                section.fancyList && (
+                                    <ul className="list-disc pl-6 space-y-4">
+                                    {section.fancyList.map((item, i) => (
+                                        <li key={i}>
+                                        <span className="font-semibold text-green-800">
+                                            {item.title}
+                                        </span>
+                                        <span className="text-gray-700">
+                                            {" "}
+                                            {item.description}
+                                        </span>
+
+                                        {item.example && (
+                                            <div className="mt-1 font-bold text-green-800">ឧទាហរណ៍៖ &nbsp;
+                                
+                                                <span className="text-gray-700">{item.example}</span>
+                                            </div> 
+                                        )}
+                                        </li>
+                                    ))}
                                     </ul>
                                 )
                             }
