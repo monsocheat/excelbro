@@ -97,7 +97,7 @@ export default function Page() {
           {
             warning: {
               title: "ប្រុងប្រយ័ត្ន",
-              content: "ការប្រើ Array Formula លើទិន្នន័យធំៗអាចធ្វើឱ្យ Workbook ដំណើរការយឺត។"
+              text: "ការប្រើ Array Formula លើទិន្នន័យធំៗអាចធ្វើឱ្យ Workbook ដំណើរការយឺត។"
             }
           },
           { heading: 'Spill Reference', code: '=SUM(A1#)  // បូកទិន្នន័យ spill ទាំងអស់' },

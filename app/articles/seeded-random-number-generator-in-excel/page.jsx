@@ -1,11 +1,11 @@
 import PageShell from '../../../components/PageShell'
 import DetailPage from '../../../components/DetailPage'
 
-export const metadata = { title: 'Seeded Random Number ក្នុង Excel | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'លេខចៃដន្យ Random Number ក្នុង Excel | Excel-bro ភាសារខ្មែរ' }
 
 export const articleMeta = {
   tag: 'រូបមន្ត',
-  description: '',
+  description: 'លេខចៃដន្យ Random Number ក្នុង Excel | Excel-bro ភាសារខ្មែរ',
 }
 
 export default function Page() {
@@ -13,7 +13,7 @@ export default function Page() {
     <PageShell breadcrumb={[{ label: 'អត្ថបទ', href: '/articles' }, { label: 'Seeded Random Number' }]}>
       <DetailPage
         tag="រូបមន្ត"
-        title="ក្រឡាជំទំ Seeded Random Number ក្នុង Excel"
+        title="Random Number ក្នុង Excel"
         description="ធ្វើជំទំជាលំដាប់ ដោយគ្មានការផ្លាស់ប្ដូររាល់ពេលដែលឯកសារបើក ។"
         sections={[
           { heading: 'បញ្ហារបស់ RAND()', text: 'RAND() និង RANDBETWEEN() គណនាឡើងវិញរៀងរាល់ពេលដែល Excel recalculate ។ ដូច្នេះ លទ្ធផលផ្លាស់ប្ដូររាល់ពេល — ដែលធ្វើឱ្យការប្រើប្រាស់ seeded random ពិបាក ។' },

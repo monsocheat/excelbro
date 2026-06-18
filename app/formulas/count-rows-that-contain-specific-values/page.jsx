@@ -1,7 +1,7 @@
 import PageShell from '../../../components/PageShell'
 import DetailPage from '../../../components/DetailPage'
 
-export const metadata = { title: 'រាប់ជួរដែលមានតម្លៃជាក់លាក់ | Exceljet ខ្មែរ' }
+export const metadata = { title: 'រាប់ជួរដែលមានតម្លៃជាក់លាក់ | Excel-bro ភាសារខ្មែរ' }
 
 export default function Page() {
   return (

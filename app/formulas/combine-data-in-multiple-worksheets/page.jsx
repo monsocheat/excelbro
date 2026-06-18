@@ -1,7 +1,7 @@
 import PageShell from '../../../components/PageShell'
 import DetailPage from '../../../components/DetailPage'
 
-export const metadata = { title: 'រួមបញ្ចូលទិន្នន័យពីសន្លឹកជាច្រើន | Exceljet ខ្មែរ' }
+export const metadata = { title: 'រួមបញ្ចូលទិន្នន័យពីសន្លឹកជាច្រើន | Excel-bro ភាសារខ្មែរ' }
 
 export default function Page() {
   return (

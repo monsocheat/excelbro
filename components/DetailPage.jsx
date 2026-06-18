@@ -73,6 +73,21 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                     <span className="ml-2 text-gray-700">
                                         {section.note.text}
                                     </span>
+                                    <span>
+                                        {section.note.list && (
+                                            <ul className="flex flex-col gap-2 mt-3">
+                                                {
+                                                    section.note.list.map((item, j) => (
+                                                        <li key={j} className="flex gap-2 text-sm text-gray-600">
+                                                            <span className="text-brand mt-0.5">&rsaquo;</span>
+                                                            <span>{item}</span>
+                                                        </li>
+                                                    ))
+                                                }
+                                            </ul>
+                                            )
+                                        }
+                                    </span>
                                     </div>
                                 )
                             }
@@ -91,7 +106,7 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                         ⚠️ {section.warning.title}
                                     </div>
                                     <div className="text-red-700 text-sm">
-                                        {section.warning.content}
+                                        {section.warning.text}
                                     </div>
                                     </div>
                                 )
@@ -160,9 +175,9 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                                         </span>
 
                                         {item.example && (
-                                            <div className="mt-1 font-bold text-green-800">ឧទាហរណ៍៖ &nbsp;
+                                            <div className="mt-1 text-green-800">ឧទាហរណ៍៖ &nbsp;
                                 
-                                                <span className="text-gray-700">{item.example}</span>
+                                                <span className="text-gray-600 inline-block px-2 bg-gray-100 rounded-xl font-mono">{item.example}</span>
                                             </div> 
                                         )}
                                         </li>
@@ -226,7 +241,7 @@ export default function DetailPage({ tag, title, description, sections = [], rel
                 {
                     relatedLinks.length > 0 && (
                         <div className="mt-10 pt-6 border-t border-gray-200">
-                            <h2 className="text-base font-semibold text-gray-900 mb-4">មើលផងដែរ</h2>
+                            <h2 className="text-base font-semibold text-gray-900 mb-4">អត្ថបទពាក់ព័ន្ធ</h2>
                             <div className="flex flex-col gap-2">
                                 {
                                     relatedLinks.map((link) =>(
