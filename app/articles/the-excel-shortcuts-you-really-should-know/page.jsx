@@ -4,15 +4,15 @@ import DetailPage from '../../../components/DetailPage'
 export const metadata = { title: 'ផ្លូវវែង Excel ដែលអ្នកគួរដឹង | Excel-bro ភាសារខ្មែរ' }
 
 export const articleMeta = {
-  tag: 'រូបមន្ត',
+  tag: 'បូតុងរហ័ស',
   description: 'មគ្គុទ្ទេសក៍ស្ដីពីបូតុងរហ័ស Excel ដែលមានប្រយោជន៍ច្រើនបំផុត សម្រាប់ Windows និង Mac ។',
 }
 
 export default function Page() {
   return (
-    <PageShell breadcrumb={[{ label: 'អត្ថបទ', href: '/articles' }, { label: 'ផ្លូវវែង Excel' }]}>
+    <PageShell breadcrumb={[{ label: 'អត្ថបទ', href: '/articles' }, { label: 'បូតុងរហ័ស Excel' }]}>
       <DetailPage
-        tag="ផ្លូវវែង"
+        tag="បូតុងរហ័ស"
         title="បូតុងរហ័ស (Excel Shortcut) ដែលអ្នកគួរដឹង"
         description="បូតុងរហ័ស Excel ដែលមានប្រយោជន៍ច្រើនបំផុត សម្រាប់ Windows និង Mac ។"
         sections={[

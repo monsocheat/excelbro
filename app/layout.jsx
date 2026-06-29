@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Excel-bro | រៀន Excel ភាសាខ្មែរ',
-  description: 'រៀន Excel ជាមួយឧទាហរណ៍ច្បាស់លាស់ និងវីដេអូខ្លីៗ — រូបមន្ត មុខងារ ផ្លូវវែង អត្ថបទ',
+  title: 'Excel-bro ភាសាខ្មែរ | រៀន Excel ជាភាសាខ្មែរ',
+  description: 'រៀន Excel ជាមួយឧទាហរណ៍ច្បាស់លាស់ និងវីដេអូខ្លីៗ — រូបមន្ត មុខងារ បូតុងរហ័ស អត្ថបទ',
 }
 
 export default function RootLayout({ children }) {
