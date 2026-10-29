@@ -1,16 +1,19 @@
-import { imageConfigDefault } from "next/dist/shared/lib/image-config"
-import { headers } from "next/headers"
 import Link from "next/link"
-import { table } from "node:console"
-import { title } from "node:process"
 
 export const meta = { 
     tabTitle: 'មុខងារ HLOOKUP | Excel-bro ភាសារខ្មែរ',
     title:'មុខងារ HLOOKUP',
     tag: 'មុខងារ',
-    description: <>ស្វែងរកតម្លៃណាមួយនៅក្នុងជួរដេកខាងលើគេនៃតារាង ឬអារេនៃតម្លៃ (Array) រួចបញ្ចេញលទ្ទផលមកវិញនូវតម្លៃដែលមាននៅក្នុងជួរឈរដដែល 
-    ពីជួរដេកដែលអ្នកបានកំណត់នៅក្នុងតារាងឬអារេនោះ។ ប្រើ HLOOKUP នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរដេកនៅផ្នែកខាងលើនៃតារាងទិន្នន័យ 
-    ហើយអ្នកចង់ស្វែងរកចុះក្រោមតាមចំនួនជួរដេកដែលបានកំណត់។ ប្រើ <Link href="/functions/look-up-and-reference-function/vlookup-function" className="text-blue-900 font-bold">VLOOKUP</Link> នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរឈរនៅផ្នែកខាងឆ្វេងនៃទិន្នន័យដែលអ្នកចង់ស្វែងរក។</>,
+    keywords:"VLOOKUP",
+    description: 
+    <>
+      ស្វែងរកតម្លៃណាមួយនៅក្នុងជួរដេកខាងលើគេនៃតារាង ឬអារេនៃតម្លៃ (Array) រួចបញ្ចេញលទ្ទផលមកវិញនូវតម្លៃដែលមាននៅក្នុងជួរឈរដដែល 
+      ពីជួរដេកដែលអ្នកបានកំណត់នៅក្នុងតារាងឬអារេនោះ។ ប្រើ HLOOKUP នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរដេកនៅផ្នែកខាងលើនៃតារាងទិន្នន័យ 
+      ហើយអ្នកចង់ស្វែងរកចុះក្រោមតាមចំនួនជួរដេកដែលបានកំណត់។ ប្រើ 
+      <Link href="/functions/look-up-and-reference-function/vlookup-function" 
+      className="text-blue-900 font-bold">VLOOKUP</Link> 
+      នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរឈរនៅផ្នែកខាងឆ្វេងនៃទិន្នន័យដែលអ្នកចង់ស្វែងរក។
+    </>,
 }
 
 export const relatedLinks = [
