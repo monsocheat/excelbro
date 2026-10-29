@@ -3,6 +3,7 @@ import Link from "next/link"
 export const meta = { 
     tabTitle: 'មុខងារ HLOOKUP | Excel-bro ភាសារខ្មែរ',
     title:'មុខងារ HLOOKUP',
+    tag: 'មុខងារ',
     description: 
     <>
       ស្វែងរកតម្លៃណាមួយនៅក្នុងជួរដេកខាងលើគេនៃតារាង ឬអារេនៃតម្លៃ (Array) រួចបញ្ចេញលទ្ទផលមកវិញនូវតម្លៃដែលមាននៅក្នុងជួរឈរដដែល 
