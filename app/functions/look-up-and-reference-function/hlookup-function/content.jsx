@@ -3,8 +3,6 @@ import Link from "next/link"
 export const meta = { 
     tabTitle: 'មុខងារ HLOOKUP | Excel-bro ភាសារខ្មែរ',
     title:'មុខងារ HLOOKUP',
-    tag: 'មុខងារ',
-    keywords:"VLOOKUP",
     description: 
     <>
       ស្វែងរកតម្លៃណាមួយនៅក្នុងជួរដេកខាងលើគេនៃតារាង ឬអារេនៃតម្លៃ (Array) រួចបញ្ចេញលទ្ទផលមកវិញនូវតម្លៃដែលមាននៅក្នុងជួរឈរដដែល 
@@ -14,6 +12,12 @@ export const meta = {
       className="text-blue-900 font-bold">VLOOKUP</Link> 
       នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរឈរនៅផ្នែកខាងឆ្វេងនៃទិន្នន័យដែលអ្នកចង់ស្វែងរក។
     </>,
+    keywords: ["មុខងារ HLOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    authors: "Huor Socheat",
+    creator:"Huor Socheat",
+    publisher:"Excel-bro ភាសារខ្មែរ",
+    openGraph:"",
+    twitter:"",
 }
 
 export const relatedLinks = [

@@ -10,6 +10,12 @@ export const meta = {
     tag: 'មុខងារ',
     description: `ប្រើ VLOOKUP នៅពេលដែលអ្នកត្រូវការស្វែងរកទិន្នន័យនៅក្នុងតារាង ឬចន្លោះទិន្នន័យ (Range) តាមជួរដេក។ 
     ឧទាហរណ៍៖ ស្វែងរកតម្លៃគ្រឿងបន្លាស់រថយន្តដោយផ្អែកលើលេខកូដគ្រឿងបន្លាស់ ឬស្វែងរកឈ្មោះបុគ្គលិកដោយផ្អែកលើអត្តសញ្ញាណប័ណ្ណ (ID) របស់ពួកគេ។'`,
+    keywords: ["មុខងារ VLOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    authors: "Huor Socheat",
+    creator:"Huor Socheat",
+    publisher:"Excel-bro ភាសារខ្មែរ",
+    openGraph:"",
+    twitter:"",
 }
 
 export const relatedLinks = [

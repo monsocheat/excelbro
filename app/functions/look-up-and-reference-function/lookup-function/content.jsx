@@ -5,6 +5,12 @@ export const meta = {
     title:'មុខងារ LOOKUP',
     tag: 'មុខងារ',
     description: 'សូមប្រើមុខងារ LOOKUP ដែលជាមុខងារមួយស្ថិតក្នុងក្រុមមុខងារស្វែងរក និងយោង (Lookup and reference functions) នៅពេលដែលអ្នកត្រូវការស្វែងរកទិន្នន័យនៅក្នុងជួរដេកទោល (Single row) ឬជួរឈរទោល (Single column) ណាមួយ ហើយចង់ទាញយកតម្លៃដែលមានទីតាំងដូចគ្នា (Same position) ពីជួរដេក ឬជួរឈរទីពីរមកបង្ហាញ។',
+    keywords: ["មុខងារ LOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    authors: "Huor Socheat",
+    creator:"Huor Socheat",
+    publisher:"Excel-bro ភាសារខ្មែរ",
+    openGraph:"",
+    twitter:"",
 }
 
 export const relatedLinks = [
@@ -38,12 +44,12 @@ export const sections = [
                 <>
                 ប្រើប្រាស់ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/vlookup-function">VLOOKUP</Link>}៖ 
                 ដើម្បីស្វែងរកក្នុងជួរដេក ឬជួរឈរមួយ ឬស្វែងរកក្នុងជួរដេក និងជួរឈរជាច្រើន (ដូចជាលក្ខណៈតារាង)។ វាជាកំណែទម្រង់ដែលត្រូវបានកែលម្អឱ្យកាន់តែប្រសើរជាងមុខងារ LOOKUP ធម្មតា។ 
-                {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/vlookup-function" href="/videos/how-to-use-vlookup-function"> {" "}
+                {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/vlookup-function" > {" "}
                 (សូមទស្សនាវីដេអូនេះអំពីរបៀបប្រើប្រាស់ VLOOKUP)</Link>}។,
                 </>,
                 <>
-                ប្រសិនបើអ្នកកំពុងប្រើប្រាស់ Microsoft 365 សូមប្រើ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/xlookup-function">XLOOKUP៖</Link>} 
-                  អនុគមន៍នេះមិនត្រឹមតែមានល្បឿនលឿនជាងមុនប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងអនុញ្ញាតឱ្យអ្នកស្វែងរកទិន្នន័យបានគ្រប់ទិសទីទៀតផង (ទៅលើ, ទៅក្រោម, ទៅឆ្វេង, ឬទៅស្តាំ)។
+                ប្រសិនបើអ្នកកំពុងប្រើប្រាស់ Microsoft 365 សូមប្រើ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/xlookup-function">XLOOKUP</Link>} 
+                 {" "}មុខងារនេះមិនត្រឹមតែមានល្បឿនលឿនជាងមុនប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងអនុញ្ញាតឱ្យអ្នកស្វែងរកទិន្នន័យបានគ្រប់ទិសទីទៀតផង (ទៅលើ, ទៅក្រោម, ទៅឆ្វេង, ឬទៅស្តាំ)។
                 </>
             ]
             }
@@ -81,7 +87,7 @@ export const sections = [
                 ឬ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/hlookup-function">HLOOKUP</Link>} ជំនួសវិញ។, 
                 ពីព្រោះមុខងារ LOOKUP ជាមុខងារចាស់​ ហួយសម័យ។ 
                 {<Link className='text-blue-900 ' href="/functions/look-up-and-reference-function/vlookup-function" href="/videos/how-to-use-vlookup-function"> (សូមទស្សនាវីដេអូនេះអំពីរបៀបប្រើប្រាស់ VLOOKUP)</Link>}។ ទម្រង់អារេនេះ
-                ត្រូវបានរក្សាទុកគ្រាន់តែដើម្បីឱ្យវាអាចដំណើរការ(Compatibility) ជាមួយកម្មវិធី (Spreadsheet) ផ្សេងៗទៀតតែប៉ុណ្ណោះ ប៉ុន្តែមុខងារ និងសមត្ថភាពរបស់វាមានកម្រិតខ្លាំងណាស់។
+                ត្រូវបានរក្សាទុកគ្រាន់តែដើម្បីឱ្យវាអាចដំណើរការ(Compatibility) ជាមួយកម្មវិធី (Spreadsheet) ផ្សេងៗទៀតតែប៉ុណ្ណោះ ប៉ុន្តែមុខងារ និងសមត្ថភាពរបស់វាមានកម្រិតទាប ខ្លាំងណាស់។
               </>
             }
           },
