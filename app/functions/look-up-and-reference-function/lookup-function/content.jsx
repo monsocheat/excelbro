@@ -86,7 +86,7 @@ export const sections = [
                 យើងសូមណែនាំយ៉ាងទទូចឱ្យអ្នកប្រើប្រាស់មុខងារ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/vlookup-function">VLOOKUP</Link>} {" "} 
                 ឬ {<Link className='text-blue-900' href="/functions/look-up-and-reference-function/hlookup-function">HLOOKUP</Link>} ជំនួសវិញ។, 
                 ពីព្រោះមុខងារ LOOKUP ជាមុខងារចាស់​ ហួយសម័យ។ 
-                {<Link className='text-blue-900 ' href="/functions/look-up-and-reference-function/vlookup-function" href="/videos/how-to-use-vlookup-function"> (សូមទស្សនាវីដេអូនេះអំពីរបៀបប្រើប្រាស់ VLOOKUP)</Link>}។ ទម្រង់អារេនេះ
+                {<Link className='text-blue-900 ' href="/functions/look-up-and-reference-function/vlookup-function"> (សូមទស្សនាវីដេអូនេះអំពីរបៀបប្រើប្រាស់ VLOOKUP)</Link>}។ ទម្រង់អារេនេះ
                 ត្រូវបានរក្សាទុកគ្រាន់តែដើម្បីឱ្យវាអាចដំណើរការ(Compatibility) ជាមួយកម្មវិធី (Spreadsheet) ផ្សេងៗទៀតតែប៉ុណ្ណោះ ប៉ុន្តែមុខងារ និងសមត្ថភាពរបស់វាមានកម្រិតទាប ខ្លាំងណាស់។
               </>
             }

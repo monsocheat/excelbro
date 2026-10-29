@@ -9,7 +9,7 @@ export const articleMeta = meta
 
 export default function Page() {
   return (
-    <PageShell breadcrumb={[{ label: 'មុខងារ', href: '/functions' },{label:`ក្រុមមុខងារស្វែងរក និងយោង`, href: '/functions/look-up-and-reference-function'}, { label: 'LOOKUP' }]}>
+    <PageShell breadcrumb={[{ label: 'មុខងារ', href: '/functions' },{label:`ក្រុមមុខងារស្វែងរក និងយោង`, href: '/functions/look-up-and-reference-function'}, { label: 'HLOOKUP' }]}>
       <DetailPage
         tag={meta.tag}
         title={meta.title}

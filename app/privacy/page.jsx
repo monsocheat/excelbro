@@ -25,12 +25,6 @@ export default function PrivacyPage() {
                                 <div key={s.title}>
                                     <h2 className="text-sm font-semibold text-gray-900 mb-2 pb-2 border-b border-gray-200">{s.title}</h2>
                                     <p className="text-sm text-gray-600 leading-relaxed">{s.text}</p>
-                                    <Link 
-                                        href='/contact' 
-                                        className="text-green-900 text-underline"
-                                        >
-                                        ឬចុចទីនេះ
-                                    </Link>
                                 </div>
                             ))
                         }
