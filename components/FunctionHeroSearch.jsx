@@ -11,17 +11,28 @@ export default function FunctionHeroSearch({ items = [] }) {
     if (!normalizedQuery) return []
 
     return items
-      .filter((item) => {
-        const searchableText = [
-          item.title,
-          item.tag,
-          item.description,
-          item.searchTerms,
-        ].filter(Boolean).join(' ').toLocaleLowerCase()
+      .map((item) => {
+        const title = (item.title || '').toLocaleLowerCase()
+        const searchTerms = (item.searchTerms || '').toLocaleLowerCase()
+        const tag = (item.tag || '').toLocaleLowerCase()
+        const description = (item.description || '').toLocaleLowerCase()
+        const searchableText = [title, searchTerms, tag, description].join(' ')
 
-        return searchableText.includes(normalizedQuery)
+        // Prioritize function names and aliases over incidental description matches.
+        const score =
+          (title.startsWith(normalizedQuery) ? 100 : 0) +
+          (title.includes(normalizedQuery) ? 60 : 0) +
+          (searchTerms.startsWith(normalizedQuery) ? 50 : 0) +
+          (searchTerms.includes(normalizedQuery) ? 30 : 0) +
+          (tag.includes(normalizedQuery) ? 10 : 0) +
+          (description.includes(normalizedQuery) ? 1 : 0)
+
+        return { item, searchableText, score }
       })
-      .slice(0, 6)
+      .filter(({ searchableText }) => searchableText.includes(normalizedQuery))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map(({ item }) => item)
   }, [items, normalizedQuery])
 
   return (
