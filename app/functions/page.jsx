@@ -2,70 +2,18 @@ import Link from 'next/link'
 import PageShell from '../../components/PageShell'
 import FunctionHeroSearch from '../../components/FunctionHeroSearch'
 import { featuredFunctions } from '../../lib/data'
-
-const functionCategories = [
-  { href: '/functions/financial', tag: 'ហិរញ្ញវត្ថុ', title: 'Financial Functions', description: 'រូបមន្តហិរញ្ញវត្ថុសំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីជួយសម្រួលដល់ការគណនាការប្រាក់ ការវិនិយោគ និងការបង់ប្រាក់ផ្សេងៗ' },
-  { href: '/functions/logical', tag: 'តក្កវិជ្ជា', title: 'Logical Functions', description: 'ស្វែងយល់ពីមុខងាររូបមន្តតក្កវិជ្ជាសំខាន់ៗទាំងអស់នៅក្នុង Excel ជាភាសាខ្មែរ' },
-  { href: '/functions/text', tag: 'អត្ថបទ', title: 'Text Functions', description: 'រៀនមុខងារអត្ថបទនៅក្នុង Excel ដើម្បីគ្រប់គ្រង និងកែច្នៃទិន្នន័យជាអក្សរ' },
-  { href: '/functions/look-up-and-reference-function', tag: 'ស្វែងរក និងយោង', title: 'Lookup & Reference Functions', description: 'រៀនមុខងារស្វែងរក និងយោងសំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ' },
-]
+import { functionCategories, getFunctionSearchItems } from '../../lib/functions/search'
 
 export const metadata = { title: 'មុខងារ Excel | Excel-bro ភាសារខ្មែរ' }
 
 export default function FunctionsPage() {
-  // Keep every published individual function page searchable, not only featured items.
-  const individualFunctions = [
-    {
-      title: 'មុខងារ VLOOKUP',
-      tag: 'ស្វែងរក និងយោង',
-      description: 'ស្វែងរកទិន្នន័យក្នុងតារាងតាមជួរឈរ។',
-      searchTerms: 'VLOOKUP V LOOKUP vertical lookup ស្វែងរកតាមជួរឈរ',
-      href: '/functions/look-up-and-reference-function/vlookup-function',
-    },
-    {
-      title: 'មុខងារ HLOOKUP',
-      tag: 'ស្វែងរក និងយោង',
-      description: 'ស្វែងរកទិន្នន័យក្នុងតារាងតាមជួរដេក។',
-      searchTerms: 'HLOOKUP H LOOKUP horizontal lookup ស្វែងរកតាមជួរដេក',
-      href: '/functions/look-up-and-reference-function/hlookup-function',
-    },
-    {
-      title: 'មុខងារ XLOOKUP',
-      tag: 'ស្វែងរក និងយោង',
-      description: 'ស្វែងរកតម្លៃក្នុងជួរទិន្នន័យ និងបង្ហាញលទ្ធផលដែលត្រូវគ្នា។',
-      searchTerms: 'XLOOKUP X LOOKUP lookup modern lookup',
-      href: '/functions/look-up-and-reference-function/xlookup-function',
-    },
-    {
-      title: 'មុខងារ LOOKUP',
-      tag: 'ស្វែងរក និងយោង',
-      description: 'ស្វែងរកតម្លៃក្នុងជួរដេក ឬជួរឈរតែមួយ។',
-      searchTerms: 'LOOKUP lookup',
-      href: '/functions/look-up-and-reference-function/lookup-function',
-    },
-    {
-      title: 'មុខងារ ADDRESS',
-      tag: 'ស្វែងរក និងយោង',
-      description: 'បង្កើតអាសយដ្ឋានក្រឡា ដោយប្រើលេខជួរដេក និងជួរឈរ។',
-      searchTerms: 'ADDRESS cell reference cell address',
-      href: '/functions/look-up-and-reference-function/address-function',
-    },
-  ]
-
-  const searchableItems = [
-    ...functionCategories,
-    ...individualFunctions,
-    ...featuredFunctions.map((item) => ({
-      ...item,
-      searchTerms: `${item.title.replace('មុខងារ ', '')} ${item.searchTerms || ''}`,
-    })),
-  ]
+  const searchableItems = getFunctionSearchItems(featuredFunctions)
 
   return (
     <PageShell breadcrumb={[{ label: 'មុខងារ' }]}>
       <FunctionHeroSearch items={searchableItems} />
       <hr />
-      <div className="mx-auto max-w-6xl px-4 py-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+      <div className="mx-auto max-w-6xl bg-gradient-to-br from-blue-50 via-white to-cyan-50 px-4 py-10">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-gray-900">ស្វែងរកតាមប្រភេទមុខងារ</h2>
           <p className="mt-2 text-sm text-gray-500">
