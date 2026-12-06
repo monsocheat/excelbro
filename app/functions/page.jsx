@@ -13,11 +13,51 @@ const functionCategories = [
 export const metadata = { title: 'មុខងារ Excel | Excel-bro ភាសារខ្មែរ' }
 
 export default function FunctionsPage() {
+  // Keep every published individual function page searchable, not only featured items.
+  const individualFunctions = [
+    {
+      title: 'មុខងារ VLOOKUP',
+      tag: 'ស្វែងរក និងយោង',
+      description: 'ស្វែងរកទិន្នន័យក្នុងតារាងតាមជួរឈរ។',
+      searchTerms: 'VLOOKUP V LOOKUP vertical lookup ស្វែងរកតាមជួរឈរ',
+      href: '/functions/look-up-and-reference-function/vlookup-function',
+    },
+    {
+      title: 'មុខងារ HLOOKUP',
+      tag: 'ស្វែងរក និងយោង',
+      description: 'ស្វែងរកទិន្នន័យក្នុងតារាងតាមជួរដេក។',
+      searchTerms: 'HLOOKUP H LOOKUP horizontal lookup ស្វែងរកតាមជួរដេក',
+      href: '/functions/look-up-and-reference-function/hlookup-function',
+    },
+    {
+      title: 'មុខងារ XLOOKUP',
+      tag: 'ស្វែងរក និងយោង',
+      description: 'ស្វែងរកតម្លៃក្នុងជួរទិន្នន័យ និងបង្ហាញលទ្ធផលដែលត្រូវគ្នា។',
+      searchTerms: 'XLOOKUP X LOOKUP lookup modern lookup',
+      href: '/functions/look-up-and-reference-function/xlookup-function',
+    },
+    {
+      title: 'មុខងារ LOOKUP',
+      tag: 'ស្វែងរក និងយោង',
+      description: 'ស្វែងរកតម្លៃក្នុងជួរដេក ឬជួរឈរតែមួយ។',
+      searchTerms: 'LOOKUP lookup',
+      href: '/functions/look-up-and-reference-function/lookup-function',
+    },
+    {
+      title: 'មុខងារ ADDRESS',
+      tag: 'ស្វែងរក និងយោង',
+      description: 'បង្កើតអាសយដ្ឋានក្រឡា ដោយប្រើលេខជួរដេក និងជួរឈរ។',
+      searchTerms: 'ADDRESS cell reference cell address',
+      href: '/functions/look-up-and-reference-function/address-function',
+    },
+  ]
+
   const searchableItems = [
     ...functionCategories,
+    ...individualFunctions,
     ...featuredFunctions.map((item) => ({
       ...item,
-      searchTerms: item.title.replace('មុខងារ ', ''),
+      searchTerms: `${item.title.replace('មុខងារ ', '')} ${item.searchTerms || ''}`,
     })),
   ]
 
