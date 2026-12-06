@@ -18,7 +18,7 @@ export default function PageShell( {children, breadcrumb} ) {
         <NavBar />
         <main className=' flex-1'>
             {breadcrumb&&(
-                <div className='border-b border-grey-200 bg-gray-50'>
+                <div className='border-b border-grey-200 bg-gray-50 px-5'>
                     <div className='max-w-6xl mx-auto -px-4 py-2 flex items-center gap-2 text-xs text-gray-500'>
                         <Link href="/" className='hover:text-brand transition-colors'>ទំព័រមុខ</Link>  
                         {breadcrumb.map((crumb, i) =>(

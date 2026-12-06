@@ -1,24 +1,42 @@
 import { promises as fs } from 'fs'
+import path from 'path'
+import { getArticleEntries, buildArticleMeta } from '../../lib/functions/getArticles'
 import PageShell from '../../components/PageShell'
 import ListingPage from '../../components/ListingPage'
 
-const formulas = [
-  { href: '/formulas/financial', tag: 'គណនេយ្យករ', title: 'Financial Functions', description: 'រូបមន្តហិរញ្ញវត្ថុ (Financial Formulas) សំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីជួយសម្រួលដល់ការគណនាការប្រាក់ ការវិនិយោគ និងការបង់ប្រាក់ផ្សេងៗ' },
-  { href: '/formulas/logical', tag: 'តក្កវិទ្យា', title: 'Logical Functions', description: 'រួមមុខងាររូបមន្តតក្កវិជ្ជា (Logical Functions) សំខាន់ៗទាំងអស់នៅក្នុង Excel ជាភាសាខ្មែរ' },
-  { href: '/formulas/text', tag: 'តួរអក្សរ', title: 'Text Functions', description: 'រូមរូបមន្តខ្លីៗ និងងាយយល់អំពី គ្រប់មុខងារអត្ថបទ (Text Functions) ទាំងអស់នៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីជួយសម្រួលដល់ការគ្រប់គ្រង និងកែច្នៃទិន្នន័យជាអក្សរ' },
-  { href: '/formulas/lookup', tag: 'ស្វែងរក', title: 'Lookup & Reference Functions', description: 'រួមរូបមន្តស្វែងរក និងយោង (Lookup and Reference Functions) សំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីងាយស្រួលយល់ និងយកទៅប្រើប្រាស់បានងាយស្រួល' },
-]
+export const metadata = { title: 'រូបមន្ត | Excel-bro ភាសារខ្មែរ' }
 
-export const metadata = { title: 'រូបមន្ត Excel | Excel-bro ភាសារខ្មែរ' }
+export const articleMeta = {
+  tag: 'រូបមន្ត',
+  description: 'រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសារខ្មែរ',
+}
 
-export default function FormulasPage() {
+async function getArticles() {
+  const articlesDir = path.join(process.cwd(), 'app/formulas')
+  const folders = await getArticleEntries(articlesDir)
+  const thisArticle = 'Formulas'
+  
+  const articles = await Promise.all(
+    folders.map(async (folder) => {
+      const mod = await import(`./${folder.name}/page.jsx`) // ✅ relative, safe
+      
+      return buildArticleMeta(folder, mod, articlesDir,thisArticle)
+    })
+  )
+
+  return articles.sort((a, b) => b.modifiedAt - a.modifiedAt)
+}
+
+
+export default async function FunctionsPage() {
+  const functions = await getArticles()
   return (
-    <PageShell breadcrumb={[{ label: 'រូបមន្ត' }]}>
+    <PageShell breadcrumb={[{ label: 'រូបមន្ត', href:'/formulas'   }]}>
       <ListingPage
         title="រូបមន្ត Excel"
-        description="រូបមន្ត Excel ដែលមានឧទាហរណ៍ច្បាស់លាស់ ពន្យល់ជាភាសាខ្មែរ"
+        description="រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសារខ្មែរ"
         tag="រូបមន្ត"
-        items={formulas}
+        items={functions}
       />
     </PageShell>
   )
