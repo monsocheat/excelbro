@@ -93,18 +93,7 @@ export default function SearchPage({ searchParams }) {
               </div>
             )}
           </section>
-        ) : (
-          <section className="mt-10">
-            <h2 className="mb-3 text-sm font-semibold text-gray-700">ពាក្យស្វែងរកពេញនិយម</h2>
-            <div className="flex flex-wrap gap-2">
-              {['VLOOKUP', 'XLOOKUP', 'SUM', 'IF', 'SEARCH', 'SUMPRODUCT'].map((term) => (
-                <Link key={term} href={`/search?q=${encodeURIComponent(term)}&type=functions`} className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100">
-                  {term}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        ) : null
       </main>
     </PageShell>
   )
