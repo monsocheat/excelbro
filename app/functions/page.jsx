@@ -24,7 +24,8 @@ export default function FunctionsPage() {
   return (
     <PageShell breadcrumb={[{ label: 'មុខងារ' }]}>
       <FunctionHeroSearch items={searchableItems} />
-      <div className="mx-auto max-w-6xl px-4 py-10">
+      <hr />
+      <div className="mx-auto max-w-6xl px-4 py-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-gray-900">ស្វែងរកតាមប្រភេទមុខងារ</h2>
           <p className="mt-2 text-sm text-gray-500">
