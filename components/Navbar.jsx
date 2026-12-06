@@ -6,7 +6,6 @@ import { useState } from 'react'
 import { navLinks } from '../lib/data'
 
 const items = [
-  { label: 'ទំព័រដើម', href: '/' },
   ...navLinks.filter((link) => link.href !== '/videos' && link.href !== '/formulas'),
   ...navLinks.filter((link) => link.href === '/formulas' || link.href === '/videos'),
   { label: 'អំពីយើង', href: '/about' },
@@ -18,7 +17,7 @@ function NavIcon({ href, className = 'h-4 w-4' }) {
     viewBox: '0 0 24 24',
     fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 1.8,
+    strokeWidth: 1,
     strokeLinecap: 'round',
     strokeLinejoin: 'round',
     'aria-hidden': true,
@@ -78,7 +77,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold transition-colors xl:px-3 xl:text-sm ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-1 py-1 text-xs font-semibold transition-colors xl:px-3 xl:text-sm ${
                     active
                       ? 'bg-emerald-700 text-white shadow-sm'
                       : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
@@ -92,7 +91,7 @@ export default function Navbar() {
           </nav>
 
           {/* Search and login actions */}
-          <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-3">
+          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-3">
             <Link
               href="/search"
               aria-label="ស្វែងរក"
@@ -113,7 +112,7 @@ export default function Navbar() {
                 <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
                 <path d="m10 17 5-5-5-5M15 12H3" />
               </svg>
-              <span>ចូលគណនី</span>
+              <span>ចូល</span>
             </Link>
 
             {/* Mobile menu toggle */}
