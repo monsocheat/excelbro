@@ -15,7 +15,7 @@ export default function FunctionHeroSearch({ items = [], initialQuery = '', show
     [items, normalizedQuery]
   )
   const keywordSuggestions = useMemo(
-    () => getFunctionKeywordSuggestions(normalizedQuery, 6),
+    () => getFunctionKeywordSuggestions(normalizedQuery, items, 6),
     [normalizedQuery]
   )
 
