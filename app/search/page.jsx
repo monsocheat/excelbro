@@ -93,7 +93,7 @@ export default function SearchPage({ searchParams }) {
               </div>
             )}
           </section>
-        ) : null
+        ) : null}
       </main>
     </PageShell>
   )
