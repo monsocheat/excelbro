@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { searchFunctions } from '../lib/functions/search'
+import { getFunctionKeywordSuggestions, searchFunctions } from '../lib/functions/search'
 
 export default function FunctionHeroSearch({ items = [], initialQuery = '', showResultsLink = true }) {
   const router = useRouter()
@@ -13,6 +13,10 @@ export default function FunctionHeroSearch({ items = [], initialQuery = '', show
   const results = useMemo(
     () => searchFunctions(normalizedQuery, items).slice(0, 8),
     [items, normalizedQuery]
+  )
+  const keywordSuggestions = useMemo(
+    () => getFunctionKeywordSuggestions(normalizedQuery, 6),
+    [normalizedQuery]
   )
 
   function submitSearch(event) {
@@ -72,9 +76,26 @@ export default function FunctionHeroSearch({ items = [], initialQuery = '', show
 
             {normalizedQuery && (
               <div className="absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl" role="region" aria-live="polite" aria-label="លទ្ធផលស្វែងរក">
-                {results.length > 0 ? (
+                {results.length > 0 || keywordSuggestions.length > 0 ? (
                   <>
-                    <ul className="divide-y divide-gray-100">
+                    {keywordSuggestions.length > 0 && (
+                      <div className="border-b border-gray-100 px-4 py-3 sm:px-5">
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">ពាក្យគន្លឹះដែលពាក់ព័ន្ធ</p>
+                        <div className="flex flex-wrap gap-2">
+                          {keywordSuggestions.map((keyword) => (
+                            <button
+                              key={keyword}
+                              type="button"
+                              onClick={() => setQuery(keyword)}
+                              className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
+                            >
+                              {keyword}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {results.length > 0 && <ul className="divide-y divide-gray-100">
                       {results.map((item) => (
                         <li key={item.href}>
                           <Link href={item.href} className="block px-4 py-3 transition hover:bg-blue-50 sm:px-5" onClick={() => setQuery('')}>
@@ -86,8 +107,8 @@ export default function FunctionHeroSearch({ items = [], initialQuery = '', show
                           </Link>
                         </li>
                       ))}
-                    </ul>
-                    {showResultsLink && (
+                    </ul>}
+                    {results.length > 0 && showResultsLink && (
                       <Link href={`/search?q=${encodeURIComponent(normalizedQuery)}&type=functions`} className="block border-t border-gray-100 bg-gray-50 px-5 py-3 text-center text-sm font-semibold text-blue-700 hover:bg-blue-50">
                         មើលលទ្ធផលទាំងអស់ →
                       </Link>
