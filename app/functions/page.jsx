@@ -1,25 +1,40 @@
-import { promises as fs } from 'fs'
+import Link from 'next/link'
 import PageShell from '../../components/PageShell'
-import ListingPage from '../../components/ListingPage'
-
-const functions = [
-  { href: '/functions/financial', tag: 'គណនេយ្យករ', title: 'Financial Functions', description: 'រូបមន្តហិរញ្ញវត្ថុ (Financial Formulas) សំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីជួយសម្រួលដល់ការគណនាការប្រាក់ ការវិនិយោគ និងការបង់ប្រាក់ផ្សេងៗ' },
-  { href: '/functions/logical', tag: 'តក្កវិទ្យា', title: 'Logical Functions', description: 'រួមមុខងាររូបមន្តតក្កវិជ្ជា (Logical Functions) សំខាន់ៗទាំងអស់នៅក្នុង Excel ជាភាសាខ្មែរ' },
-  { href: '/functions/text', tag: 'តួរអក្សរ', title: 'Text Functions', description: 'រូមរូបមន្តខ្លីៗ និងងាយយល់អំពី គ្រប់មុខងារអត្ថបទ (Text Functions) ទាំងអស់នៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីជួយសម្រួលដល់ការគ្រប់គ្រង និងកែច្នៃទិន្នន័យជាអក្សរ' },
-  { href: '/functions/look-up-and-reference-function', tag: 'ស្វែងរក', title: 'Lookup & Reference Functions', description: 'រួមរូបមន្តស្វែងរក និងយោង (Lookup and Reference Functions) សំខាន់ៗនៅក្នុង Excel ជាភាសាខ្មែរ ដើម្បីងាយស្រួលយល់ និងយកទៅប្រើប្រាស់បានងាយស្រួល' },
-]
+import FunctionHeroSearch from '../../components/FunctionHeroSearch'
+import { featuredFunctions } from '../../lib/data'
+import { functionCategories, getFunctionSearchItems } from '../../lib/functions/search'
 
 export const metadata = { title: 'មុខងារ Excel | Excel-bro ភាសារខ្មែរ' }
 
-export default function FormulasPage() {
+export default function FunctionsPage() {
+  const searchableItems = getFunctionSearchItems(featuredFunctions)
+
   return (
     <PageShell breadcrumb={[{ label: 'មុខងារ' }]}>
-      <ListingPage
-        title="មុខងារ Excel"
-        description="រូបមន្ត Excel ដែលមានឧទាហរណ៍ច្បាស់លាស់ ពន្យល់ជាភាសាខ្មែរ"
-        tag="មុខងារ"
-        items={functions}
-      />
+      <FunctionHeroSearch items={searchableItems} />
+      <hr />
+      <div className="mx-auto max-w-6xl bg-gradient-to-br from-blue-50 via-white to-cyan-50 px-4 py-10">
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-gray-900">ស្វែងរកតាមប្រភេទមុខងារ</h2>
+          <p className="mt-2 text-sm text-gray-500">
+            ជ្រើសរើសប្រភេទមុខងារ Excel ដើម្បីចាប់ផ្ដើមរៀន។
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {functionCategories.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group flex flex-col gap-2 rounded-2xl border border-gray-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+            >
+              <span className="self-start rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{item.tag}</span>
+              <h3 className="text-base font-semibold text-gray-900 transition group-hover:text-blue-700">{item.title}</h3>
+              <p className="text-sm leading-6 text-gray-500">{item.description}</p>
+              <span className="mt-2 text-sm font-semibold text-blue-700">ស្វែងយល់បន្ថែម →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
     </PageShell>
   )
 }
