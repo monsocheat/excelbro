@@ -111,10 +111,10 @@ A responsive Learning Paths section was created and then added to the homepage. 
 
 ## 5. Complete commit register
 
-The following register includes all 27 commits returned by the GitHub commits endpoint for `main` at the documentation snapshot. Entries are listed newest first, matching GitHub's history order. Dates are shown in Cambodia time (UTC+7). Commit messages are retained as written; notes summarize the observed commit message and changed files.
+The following register includes all 27 commits returned by the GitHub commits endpoint for `main` at the documentation snapshot. Entries are listed newest first, matching GitHub's history order. Dates are shown in Cambodia time (UTC+7). Commit messages are retained as written; notes summarize the observed commit message and changed files. **Author** and **committer** are shown separately using Git's recorded commit metadata; GitHub account handles are included where GitHub associates the commit with an account.
 
-| # | Date (UTC+7) | Commit | Commit message | Development note |
-|---:|---|---|---|---|
+| # | Date (UTC+7) | Commit | Author (Git identity) | GitHub account | Committer (Git identity) | GitHub account | Commit message | Development note |
+|---:|---|---|---|---|---|---|---|---|---|
 | 1 | 06 Dec 2026 17:37 | [0188833](https://github.com/monsocheat/excelbro/commit/01888338fb099fad3a0e074be0518654e7de6ef7) | Merge pull request #1 from monsocheat/Redesign-home-page — Redesign home page | Merge commit for PR #1. Integrates the redesigned hero and navbar, the Learning Paths component, homepage integration, and hero background asset. |
 | 2 | 06 Dec 2026 17:07 | [5942454](https://github.com/monsocheat/excelbro/commit/59424542f2a2807282a599361f566dd0f4a9a9e3) | add LearningPaths.jsx to homepage | Imports and renders `LearningPaths` in `app/page.jsx`; connects the new section to the homepage. |
 | 3 | 06 Dec 2026 16:35 | [0bf63b5](https://github.com/monsocheat/excelbro/commit/0bf63b5966e6ffec1215c8695ad7f199c11befd7) | Add responsive Learning Paths section | Creates `components/LearningPaths.jsx` with learning-path content and responsive presentation. |
