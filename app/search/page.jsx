@@ -12,7 +12,7 @@ export default function SearchPage({ searchParams }) {
   const query = typeof searchParams?.q === 'string' ? searchParams.q.trim() : ''
   const type = typeof searchParams?.type === 'string' ? searchParams.type : 'all'
   const functionItems = getFunctionSearchItems(featuredFunctions)
-  const keywordSuggestions = getFunctionKeywordSuggestions(query, 8)
+  const keywordSuggestions = getFunctionKeywordSuggestions(query, functionItems, 8)
   const results = query && (type === 'all' || type === 'functions')
     ? searchFunctions(query, functionItems)
     : []
