@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import PageShell from '../../components/PageShell'
 import { featuredFunctions } from '../../lib/data'
-import { getFunctionSearchItems, searchFunctions } from '../../lib/functions/search'
+import { getFunctionKeywordSuggestions, getFunctionSearchItems, searchFunctions } from '../../lib/functions/search'
 
 export const metadata = {
   title: 'ស្វែងរក | Excel-bro ភាសារខ្មែរ',
@@ -12,6 +12,7 @@ export default function SearchPage({ searchParams }) {
   const query = typeof searchParams?.q === 'string' ? searchParams.q.trim() : ''
   const type = typeof searchParams?.type === 'string' ? searchParams.type : 'all'
   const functionItems = getFunctionSearchItems(featuredFunctions)
+  const keywordSuggestions = getFunctionKeywordSuggestions(query, 8)
   const results = query && (type === 'all' || type === 'functions')
     ? searchFunctions(query, functionItems)
     : []
@@ -41,6 +42,26 @@ export default function SearchPage({ searchParams }) {
             ស្វែងរក
           </button>
         </form>
+
+        <section className="mt-5">
+          <h2 className="mb-3 text-sm font-semibold text-gray-700">
+            {query ? 'ពាក្យគន្លឹះដែលពាក់ព័ន្ធ' : 'ពាក្យគន្លឹះពេញនិយម'}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {(query ? keywordSuggestions : ['VLOOKUP', 'XLOOKUP', 'SUM', 'IF', 'SEARCH', 'SUMPRODUCT', 'HLOOKUP', 'ADDRESS']).map((keyword) => (
+              <Link
+                key={keyword}
+                href={`/search?q=${encodeURIComponent(keyword)}&type=functions`}
+                className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
+              >
+                {keyword}
+              </Link>
+            ))}
+            {query && keywordSuggestions.length === 0 && (
+              <p className="text-sm text-gray-500">មិនមានពាក្យគន្លឹះដែលត្រូវគ្នាទេ។</p>
+            )}
+          </div>
+        </section>
 
         {query ? (
           <section className="mt-10">
