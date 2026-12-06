@@ -1,49 +1,79 @@
+
 import Link from 'next/link'
+
+const popularTopics = ['VLOOKUP', 'IF', 'SUMIF', 'INDEX MATCH', 'COUNTIF', 'PIVOT TABLE']
 
 export default function Hero() {
   return (
-    <section className="py-12 px-4 text-center border-b border-gray-200 bg-gradient-to-b from-brand-light/40 to-white">
-      <div className="max-w-2xl mx-auto">
-        <p className="text-sm font-semibold text-brand uppercase tracking-widest mb-3">
-          ធនធាន Excel ភាសាខ្មែរ
-        </p>
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-snug mb-4">
-          រៀន{' '}
-          <span className="text-brand">Excel</span>{' '}
-          ជាមួយឧទាហរណ៍ច្បាស់លាស់
-          <br className="hidden sm:block" />
-          និងវីដេអូខ្លីៗ
-        </h1>
-        <p className="text-sm text-gray-500 text-base mb-8">
-          រូបមន្ត · មុខងារ · បូតុងរហ័ស · អត្ថបទ
-        </p>
+    <section
+      className="relative isolate overflow-hidden border-b border-emerald-100
+        bg-gradient-to-br from-emerald-50 via-white to-sky-50
+        px-4 py-10 sm:py-12 lg:bg-none lg:py-14"
+    >
+      {/* Desktop background only */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/hero-background.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
 
-        {/* Search bar */}
-        <div className="flex max-w-md mx-auto rounded-lg overflow-hidden border border-gray-300 shadow-sm focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition-all">
-          <input
-            type="text"
-            placeholder="ស្វែងរក... ឧ. VLOOKUP, SUM, IF"
-            className="flex-1 px-4 py-2.5 text-sm outline-none bg-white text-gray-900 placeholder:text-gray-400 font-khmer"
-          />
-          <button className="bg-brand hover:bg-brand-hover text-white px-5 text-sm font-medium flex items-center gap-2 transition-colors">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            ស្វែងរក
-          </button>
-        </div>
+      {/* Content */}
+      <div className="relative mx-auto grid max-w-5xl items-center gap-4 lg:grid-cols-[1.15fr_0.85fr]">
 
-        {/* Quick links */}
-        <div className="flex flex-wrap justify-center gap-2 mt-6 text-xs">
-          {['VLOOKUP', 'IF', 'SUMIF', 'INDEX MATCH', 'COUNTIF', 'PIVOT TABLE'].map((term) => (
+        {/* LEFT: Introduction */}
+        <div className="text-center lg:text-left">
+
+          <h1 className="mx-auto max-w-2xl text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:mx-0 lg:text-6xl">
+            ធ្វើការជាមួយ Excel
+            <span className="mt-1 block text-emerald-600">
+              ឱ្យកាន់តែឆ្លាតវៃ
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 lg:mx-0">
+            រៀនរូបមន្ត មុខងារ និងបច្ចេកទេស Excel តាមរយៈការពន្យល់ជាភាសាខ្មែរ
+            ឧទាហរណ៍ជាក់ស្ដែង និងមេរៀនដែលអាចយកទៅប្រើក្នុងការងារបានភ្លាមៗ។
+          </p>
+
+          {/* Buttons */}
+          <div className="mx-auto mt-6 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center lg:mx-0 lg:justify-start">
             <Link
-              key={term}
-              href={`/search?q=${term}`}
-              className="px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-600 hover:border-brand hover:text-brand transition-colors"
+              href="/formulas"
+              className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-700"
             >
-              {term}
+              រៀនរូបមន្ត Excel <span className="ml-2">→</span>
             </Link>
-          ))}
+
+            <Link
+              href="/articles"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-emerald-300 hover:text-emerald-700"
+            >
+              អានអត្ថបទ
+            </Link>
+          </div>
+
+          {/* Popular topics */}
+          <div className="mt-6 sm:mt-8">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              ប្រធានបទពេញនិយម
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
+              {popularTopics.map((term) => (
+                <Link
+                  key={term}
+                  href={`/search?q=${encodeURIComponent(term)}`}
+                  className="rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                >
+                  {term}
+                </Link>
+              ))}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

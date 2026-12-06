@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
+import LearningPaths from '../components/LearningPaths'
 import FormulaCard from '../components/FormulaCard'
 import VideoCard from '../components/VideoCard'
 import ArticleRow from '../components/ArticleRow'
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1 text-xl">
         <Hero />
+        <LearningPaths />
 
         {/* ── Featured Formulas ── */}
         <section className="py-8 px-4 border-b border-gray-200">
