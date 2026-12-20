@@ -34,7 +34,7 @@ function ArticleArtwork({ index = 0, tag }) {
 
 function formatDate(value) {
   if (!value) return 'អត្ថបទថ្មីៗ'
-  return new Intl.DateTimeFormat('km-KH', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(value))
+  return new Intl.DateTimeFormat('km-KH', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(value))
 }
 
 export default function ArticleListingPage({ articles = [] }) {
@@ -44,10 +44,10 @@ export default function ArticleListingPage({ articles = [] }) {
   const pageSize = 6
   const categories = useMemo(() => ['ទាំងអស់', ...new Set(articles.map((article) => article.tag).filter(Boolean))], [articles])
   const filtered = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase()
+    const term = query.trim().toLowerCase()
     return articles.filter((article) => {
       const matchesCategory = category === 'ទាំងអស់' || article.tag === category
-      const matchesQuery = !term || [article.title, article.description, article.tag].some((value) => value?.toLocaleLowerCase().includes(term))
+      const matchesQuery = !term || [article.title, article.description, article.tag].some((value) => value?.toLowerCase().includes(term))
       return matchesCategory && matchesQuery
     })
   }, [articles, category, query])
