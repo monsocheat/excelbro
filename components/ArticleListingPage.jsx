@@ -40,6 +40,8 @@ function formatDate(value) {
 export default function ArticleListingPage({ articles = [] }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('ទាំងអស់')
+  const [currentPage, setCurrentPage] = useState(1)
+  const pageSize = 6
   const categories = useMemo(() => ['ទាំងអស់', ...new Set(articles.map((article) => article.tag).filter(Boolean))], [articles])
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase()
@@ -50,8 +52,11 @@ export default function ArticleListingPage({ articles = [] }) {
     })
   }, [articles, category, query])
 
-  const featured = filtered[0]
-  const remaining = filtered.slice(1)
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const pageStart = (currentPage - 1) * pageSize
+  const pageArticles = filtered.slice(pageStart, pageStart + pageSize)
+  const featured = pageArticles[0]
+  const remaining = pageArticles.slice(1)
   const popular = articles.slice(0, 4)
 
   return (
@@ -71,7 +76,7 @@ export default function ArticleListingPage({ articles = [] }) {
             <label htmlFor="article-search" className="sr-only">ស្វែងរកអត្ថបទ</label>
             <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
               <svg aria-hidden="true" className="h-5 w-5 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-              <input id="article-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ស្វែងរកអត្ថបទ ឬប្រធានបទ..." className="w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400" />
+              <input id="article-search" value={query} onChange={(event) => { setQuery(event.target.value); setCurrentPage(1) }} placeholder="ស្វែងរកអត្ថបទ ឬប្រធានបទ..." className="w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400" />
               {query && <button onClick={() => setQuery('')} className="text-xs font-medium text-brand hover:underline">សម្អាត</button>}
             </div>
           </div>
@@ -87,7 +92,7 @@ export default function ArticleListingPage({ articles = [] }) {
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1" aria-label="តម្រងប្រភេទអត្ថបទ">
               {categories.map((item) => (
-                <button key={item} onClick={() => setCategory(item)} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${category === item ? 'border-brand bg-brand text-white shadow-sm' : 'border-gray-200 bg-white text-gray-600 hover:border-emerald-300 hover:text-brand'}`}>
+                <button key={item} onClick={() => { setCategory(item); setCurrentPage(1) }} className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition ${category === item ? 'border-brand bg-brand text-white shadow-sm' : 'border-gray-200 bg-white text-gray-600 hover:border-emerald-300 hover:text-brand'}`}>
                   {item}
                 </button>
               ))}
@@ -131,13 +136,25 @@ export default function ArticleListingPage({ articles = [] }) {
                   </Link>
                 ))}
               </div>
+              {totalPages > 1 && (
+                <nav aria-label="Article pagination" className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-5">
+                  <p className="text-xs text-gray-500">បង្ហាញ {pageStart + 1}–{Math.min(pageStart + pageSize, filtered.length)} ក្នុងចំណោម {filtered.length} អត្ថបទ</p>
+                  <div className="flex items-center gap-1.5">
+                    <button type="button" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40">មុន</button>
+                    {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+                      <button key={page} type="button" onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? 'page' : undefined} className={`h-9 min-w-9 rounded-lg border px-3 text-xs font-semibold transition ${currentPage === page ? 'border-brand bg-brand text-white' : 'border-gray-200 bg-white text-gray-600 hover:border-emerald-300'}`}>{page}</button>
+                    ))}
+                    <button type="button" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages} className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-600 transition hover:border-emerald-300 disabled:cursor-not-allowed disabled:opacity-40">បន្ទាប់</button>
+                  </div>
+                </nav>
+              )}
             </>
           ) : (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-14 text-center">
               <div className="text-3xl text-gray-300">⌕</div>
               <h3 className="mt-3 font-semibold text-gray-800">រកមិនឃើញអត្ថបទទេ</h3>
               <p className="mt-1 text-sm text-gray-500">សូមសាកល្បងពាក្យស្វែងរក ឬប្រភេទផ្សេងទៀត។</p>
-              <button onClick={() => { setQuery(''); setCategory('ទាំងអស់') }} className="mt-4 text-sm font-semibold text-brand hover:underline">បង្ហាញអត្ថបទទាំងអស់</button>
+              <button onClick={() => { setQuery(''); setCategory('ទាំងអស់'); setCurrentPage(1) }} className="mt-4 text-sm font-semibold text-brand hover:underline">បង្ហាញអត្ថបទទាំងអស់</button>
             </div>
           )}
         </main>
