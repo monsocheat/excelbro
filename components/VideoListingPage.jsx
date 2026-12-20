@@ -17,7 +17,7 @@ const videos = [
 const categories = ['ទាំងអស់', 'មូលដ្ឋាន Excel', 'រូបមន្ត', 'ការងារជាមួយទិន្នន័យ', 'គន្លឹះ និងល្បឿន']
 
 function PlayIcon({ className = 'h-5 w-5' }) {
-  return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-1.1 1.2-1.8 2.2-1.2l9.1 5.2a2.5 2.5 0 010 4.4l-9.1 5.2A1.5 1.5 0 018 18.2V5.8z' /></svg>
+  return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-1.1 1.2-1.8 2.2-1.2l9.1 5.2a2.5 2.5 0 010 4.4l-9.1 5.2A1.5 1.5 0 018 18.2V5.8z" /></svg>
 }
 
 function VideoArtwork({ video, featured = false }) {
@@ -33,10 +33,12 @@ function VideoArtwork({ video, featured = false }) {
       <span className="absolute bottom-3 right-3 rounded-md bg-black/75 px-2 py-1 text-[11px] font-semibold tabular-nums text-white">{video.duration}</span>
       <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-black/15 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur">{video.category}</span>
       <span className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-emerald-800 shadow-xl"><PlayIcon className="ml-0.5 h-6 w-6" /></span>
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-emerald-800 shadow-xl">
+          <PlayIcon className="ml-0.5 h-6 w-6" />
+        </span>
       </span>
     </div>
-  )
+  );
 }
 
 function VideoTile({ video }) {
