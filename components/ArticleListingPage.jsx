@@ -19,6 +19,7 @@ function ArticleArtwork({ index = 0, tag }) {
   const theme = themes[index % themes.length]
 
   return (
+    
     <div className={`relative isolate flex h-full min-h-[150px] items-center justify-center overflow-hidden bg-gradient-to-br ${theme.bg}`}>
       <div className="absolute -right-8 -top-12 h-40 w-40 rounded-full border border-white/15" />
       <div className="absolute -bottom-16 -left-8 h-48 w-48 rounded-full border border-white/10" />
@@ -61,7 +62,13 @@ export default function ArticleListingPage({ articles = [] }) {
 
   return (
     <div className="bg-[#fbfcfb]">
-      <section className="border-b border-emerald-100 bg-gradient-to-b from-emerald-50/80 to-white">
+      <section className="border-b border-emerald-100 bg-gradient-to-b from-emerald-50/80 to-white"
+      style={{
+          backgroundImage: "url('/images/articlelistingpagebackg.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 100%',
+        }}
+      >
         <div className="mx-auto max-w-6xl px-4 pb-9 pt-8 sm:px-6 sm:pb-12 sm:pt-12">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-brand">
