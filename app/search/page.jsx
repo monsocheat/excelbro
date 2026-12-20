@@ -4,7 +4,7 @@ import { featuredFunctions } from '../../lib/data'
 import { getFunctionKeywordSuggestions, getFunctionSearchItems, searchFunctions } from '../../lib/functions/search'
 
 export const metadata = {
-  title: 'ស្វែងរក | Excel-bro ភាសារខ្មែរ',
+  title: 'ស្វែងរក | Excel-bro ភាសាខ្មែរ',
   description: 'ស្វែងរកមុខងារ Excel និងមេរៀននៅលើ Excel-bro។',
 }
 
