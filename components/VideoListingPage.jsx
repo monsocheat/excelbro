@@ -80,7 +80,13 @@ export default function VideoListingPage() {
 
   return (
     <div className="bg-[#fbfcfb]">
-      <section className="overflow-hidden border-b border-emerald-100 bg-gradient-to-b from-emerald-50/90 via-white to-white">
+      <section className="overflow-hidden border-b border-emerald-100 bg-gradient-to-b from-emerald-50/90 via-white to-white"
+        style={{
+          backgroundImage: "url('/images/articlelistingpagebackg.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
         <div className="mx-auto max-w-6xl px-4 pb-9 pt-9 sm:px-6 sm:pb-12 sm:pt-12">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-brand"><span className="h-px w-7 bg-brand" /> Excel-bro video library</div>
