@@ -21,7 +21,7 @@ export default function SearchPage({ searchParams }) {
     <PageShell breadcrumb={[{ label: 'ស្វែងរក' }]}>
       <main className="mx-auto min-h-[60vh] max-w-5xl px-4 py-10 sm:py-14">
         <header className="mb-8">
-          <p className="text-sm font-semibold text-blue-700">EXCEL-BRO SEARCH</p>
+          <p className="text-sm font-semibold text-brand">EXCEL-BRO SEARCH</p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">ស្វែងរកមុខងារ Excel</h1>
           <p className="mt-3 text-sm leading-6 text-gray-600">
             ស្វែងរកតាមឈ្មោះមុខងារ ពាក្យគន្លឹះ ឬប្រភេទមុខងារ។
@@ -35,10 +35,10 @@ export default function SearchPage({ searchParams }) {
             defaultValue={query}
             placeholder="ឧទាហរណ៍៖ VLOOKUP, SUM, IF..."
             aria-label="ពាក្យស្វែងរក"
-            className="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+            className="min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-4 focus:ring-brand/20"
           />
           <input type="hidden" name="type" value="functions" />
-          <button type="submit" className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+          <button type="submit" className="rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover">
             ស្វែងរក
           </button>
         </form>
@@ -52,7 +52,7 @@ export default function SearchPage({ searchParams }) {
               <Link
                 key={keyword}
                 href={`/search?q=${encodeURIComponent(keyword)}&type=functions`}
-                className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
+                className="rounded-full border border-brand/20 bg-brand-light px-4 py-2 text-sm font-semibold text-brand transition hover:border-brand/40 hover:bg-brand/10"
               >
                 {keyword}
               </Link>
@@ -76,10 +76,10 @@ export default function SearchPage({ searchParams }) {
               <ul className="divide-y divide-gray-100 overflow-hidden rounded-2xl border border-gray-200 bg-white">
                 {results.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="block px-5 py-4 transition hover:bg-blue-50">
+                    <Link href={item.href} className="block px-5 py-4 transition hover:bg-brand-light">
                       <span className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold text-gray-900">{item.title}</span>
-                        {item.tag && <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">{item.tag}</span>}
+                        {item.tag && <span className="rounded-full bg-brand-light px-3 py-1 text-xs font-medium text-brand">{item.tag}</span>}
                       </span>
                       {item.description && <span className="mt-2 block text-sm leading-6 text-gray-600">{item.description}</span>}
                     </Link>

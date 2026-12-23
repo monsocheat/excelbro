@@ -7,7 +7,7 @@ export default function Hero() {
   return (
     <section
       className="relative isolate overflow-hidden border-b border-emerald-100
-        bg-gradient-to-br from-emerald-50 via-white to-sky-50
+        bg-gradient-to-br from-emerald-50 via-white to-brand-light
         px-4 py-10 sm:py-12 lg:bg-none lg:py-14"
     >
       {/* Desktop background only */}
