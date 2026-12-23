@@ -5,7 +5,7 @@ import { headers } from 'next/headers'
 import { title } from 'node:process'
 import { Warning } from 'postcss'
 
-export const metadata = { title: 'មុខងារ SUMPRODUCT | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'មុខងារ SUMPRODUCT | Excel-bro ភាសាខ្មែរ' }
 
 export const articleMeta = {
   tag: 'មុខងារ',

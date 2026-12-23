@@ -1,14 +1,14 @@
 import Link from "next/link"
 
 export const meta = { 
-    tabTitle: 'មុខងារ LOOKUP | Excel-bro ភាសារខ្មែរ',
+    tabTitle: 'មុខងារ LOOKUP | Excel-bro ភាសាខ្មែរ',
     title:'មុខងារ LOOKUP',
     tag: 'មុខងារ',
     description: 'សូមប្រើមុខងារ LOOKUP ដែលជាមុខងារមួយស្ថិតក្នុងក្រុមមុខងារស្វែងរក និងយោង (Lookup and reference functions) នៅពេលដែលអ្នកត្រូវការស្វែងរកទិន្នន័យនៅក្នុងជួរដេកទោល (Single row) ឬជួរឈរទោល (Single column) ណាមួយ ហើយចង់ទាញយកតម្លៃដែលមានទីតាំងដូចគ្នា (Same position) ពីជួរដេក ឬជួរឈរទីពីរមកបង្ហាញ។',
-    keywords: ["មុខងារ LOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    keywords: ["មុខងារ LOOKUP","excel","excel-bro","Excel-bro ភាសាខ្មែរ"],
     authors: "Huor Socheat",
     creator:"Huor Socheat",
-    publisher:"Excel-bro ភាសារខ្មែរ",
+    publisher:"Excel-bro ភាសាខ្មែរ",
     openGraph:"",
     twitter:"",
 }

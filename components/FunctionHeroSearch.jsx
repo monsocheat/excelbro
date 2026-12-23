@@ -125,7 +125,7 @@ export default function FunctionHeroSearch({ items = [], initialQuery = '', show
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-500">
             <span className="font-medium text-gray-600">ពាក្យស្វែងរកពេញនិយម៖</span>
-            {['SUM', 'IF', 'SEARCH', 'SUMPRODUCT', 'VLOOKUP'].map((term) => (
+            {['VLOOKUP', 'XLOOKUP', 'SEARCH', 'SUMPRODUCT', 'ADDRESS'].map((term) => (
               <button key={term} type="button" onClick={() => setQuery(term)} className="rounded-full border border-blue-100 bg-white/80 px-3 py-1.5 font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50">
                 {term}
               </button>

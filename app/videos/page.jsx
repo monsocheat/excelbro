@@ -2,7 +2,7 @@ import PageShell from "../../components/PageShell"
 import VideoListingPage from "../../components/VideoListingPage"
 
 export const metadata = {
-  title: 'វីដេអូ Excel | Excel-bro ភាសារខ្មែរ',
+  title: 'វីដេអូ Excel | Excel-bro ភាសាខ្មែរ',
   description: 'រៀន Excel តាមរយៈមេរៀនវីដេអូជាភាសាខ្មែរ។',
 }
 

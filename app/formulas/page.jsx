@@ -4,11 +4,11 @@ import { getArticleEntries, buildArticleMeta } from '../../lib/functions/getArti
 import PageShell from '../../components/PageShell'
 import ListingPage from '../../components/ListingPage'
 
-export const metadata = { title: 'រូបមន្ត | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'រូបមន្ត | Excel-bro ភាសាខ្មែរ' }
 
 export const articleMeta = {
   tag: 'រូបមន្ត',
-  description: 'រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសារខ្មែរ',
+  description: 'រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសាខ្មែរ',
 }
 
 async function getArticles() {
@@ -34,7 +34,7 @@ export default async function FunctionsPage() {
     <PageShell breadcrumb={[{ label: 'រូបមន្ត', href:'/formulas'   }]}>
       <ListingPage
         title="រូបមន្ត Excel"
-        description="រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសារខ្មែរ"
+        description="រូបមន្តផ្សេងៗ​ រួមសេចក្ដីអថ្ថាធិប្បាយ និងឧទាហរណ៍ខ្លីៗអំពីរបៀបប្រើប្រាស់​​ ជាភាសាខ្មែរ"
         tag="រូបមន្ត"
         items={functions}
       />

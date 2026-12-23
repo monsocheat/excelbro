@@ -4,7 +4,7 @@ import FunctionHeroSearch from '../../components/FunctionHeroSearch'
 import { featuredFunctions } from '../../lib/data'
 import { functionCategories, getFunctionSearchItems } from '../../lib/functions/search'
 
-export const metadata = { title: 'មុខងារ Excel | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'មុខងារ Excel | Excel-bro ភាសាខ្មែរ' }
 
 export default function FunctionsPage() {
   const searchableItems = getFunctionSearchItems(featuredFunctions)

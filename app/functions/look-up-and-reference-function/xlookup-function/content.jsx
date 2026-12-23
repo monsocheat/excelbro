@@ -3,7 +3,7 @@ import { headers } from "next/headers"
 import Link from "next/link"
 
 export const meta = { 
-    tabTitle: 'មុខងារ XLOOKUP | Excel-bro ភាសារខ្មែរ',
+    tabTitle: 'មុខងារ XLOOKUP | Excel-bro ភាសាខ្មែរ',
     title:'មុខងារ XLOOKUP',
     tag: 'មុខងារ',
     description: `ប្រើប្រាស់មុខងារ XLOOKUP ដើម្បីស្វែងរកទិន្នន័យនៅក្នុងតារាង 
@@ -11,10 +11,10 @@ export const meta = {
       ឬស្វែងរកឈ្មោះបុគ្គលិកដោយផ្អែកលើអត្តលេខរបស់បុគ្គលិក។ ជាមួយ XLOOKUP 
       អ្នកអាចស្វែងរកទិន្ន័យឬពាក្យនៅក្នុងជួរឈរមួយ និងទាញយកលទ្ធផលពីជួរដេកដូចគ្នានៅក្នុងជួរឈរផ្សេងទៀត 
       ដោយមិនគិតថាជួរឈរទាញយកស្ថិតនៅខាងណានោះទេ។`,
-    keywords: ["មុខងារ XLOOKUP","រូបមន្ត","xlookup","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    keywords: ["មុខងារ XLOOKUP","រូបមន្ត","xlookup","excel","excel-bro","Excel-bro ភាសាខ្មែរ"],
     authors: "Huor Socheat",
     creator:"Huor Socheat",
-    publisher:"Excel-bro ភាសារខ្មែរ",
+    publisher:"Excel-bro ភាសាខ្មែរ",
     openGraph:"",
     twitter:"", 
 }

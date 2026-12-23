@@ -48,7 +48,7 @@ export default function SearchPage({ searchParams }) {
             {query ? 'ពាក្យគន្លឹះដែលពាក់ព័ន្ធ' : 'ពាក្យគន្លឹះពេញនិយម'}
           </h2>
           <div className="flex flex-wrap gap-2">
-            {(query ? keywordSuggestions : ['VLOOKUP', 'XLOOKUP', 'SUM', 'IF', 'SEARCH', 'SUMPRODUCT', 'HLOOKUP', 'ADDRESS']).map((keyword) => (
+            {(query ? keywordSuggestions : ['VLOOKUP', 'XLOOKUP', 'SEARCH', 'SUMPRODUCT', 'HLOOKUP', 'ADDRESS']).map((keyword) => (
               <Link
                 key={keyword}
                 href={`/search?q=${encodeURIComponent(keyword)}&type=functions`}

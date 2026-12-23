@@ -1,7 +1,7 @@
 import PageShell from '../../../components/PageShell'
 import DetailPage from '../../../components/DetailPage'
 
-export const metadata = { title: 'ផ្លូវវែង Excel ដែលអ្នកគួរដឹង | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'ផ្លូវវែង Excel ដែលអ្នកគួរដឹង | Excel-bro ភាសាខ្មែរ' }
 
 export const articleMeta = {
   tag: 'បូតុងរហ័ស',

@@ -3,7 +3,7 @@ import PageShell from '../../../components/PageShell'
 import DetailPage from '../../../components/DetailPage'
 
 
-export const metadata = { title: 'Array ក្នុង Excel | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'Array ក្នុង Excel | Excel-bro ភាសាខ្មែរ' }
 
 
 export const articleMeta = {

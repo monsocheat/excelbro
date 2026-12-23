@@ -1,11 +1,11 @@
 import Link from "next/link"
 import { BASE_URL } from "../../../../lib/config"
 
-const tabTitle ='មុខងារ ADDRESS | Excel-bro ភាសារខ្មែរ'
+const tabTitle ='មុខងារ ADDRESS | Excel-bro ភាសាខ្មែរ'
 const title = 'មុខងារ ADDRESS'
 const tag = 'មុខងារ'
 const description ="អ្នកអាចប្រើប្រាស់មុខងារ ADDRESS ដើម្បីស្វែងរកអាសយដ្ឋាននៃក្រឡា (cell) ណាមួយនៅក្នុងសន្លឹកកិច្ចការ (worksheet) ដោយគ្រាន់តែបញ្ជាក់ពីលេខជួរដេក (row) និងលេខជួរឈរ (column) ច្បាស់លាស់។"
-const keywords =['រៀន Excel','excel','Excel ជាភាសារខ្មែរ','ភារសារខ្មែរ','ADDRESS','មុខងារ','រូបមន្ត']
+const keywords =['រៀន Excel','excel','Excel ជាភាសាខ្មែរ','ភារសារខ្មែរ','ADDRESS','មុខងារ','រូបមន្ត']
 const coverImage = `${BASE_URL}/functions/look-up-and-reference-function/address-function/address-cover.jpg`
 const pageUrl = `${BASE_URL}/functions/look-up-and-reference-function/address-function`
 
@@ -36,7 +36,7 @@ export const meta = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'មុខងារ SUMPRODUCT | Excel-bro ភាសារខ្មែរ',
+    title: 'មុខងារ SUMPRODUCT | Excel-bro ភាសាខ្មែរ',
     description:description,
     images: [coverImage]
   },

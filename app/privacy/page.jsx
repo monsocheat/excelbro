@@ -2,7 +2,7 @@ import { text } from "node:stream/consumers";
 import PageShell from "../../components/PageShell";
 import Link from "next/link";
 
-export const metadata = { title: 'ឯកជនភាព | Excel-bro ភាសារខ្មែរ'}
+export const metadata = { title: 'ឯកជនភាព | Excel-bro ភាសាខ្មែរ'}
 
 export default function PrivacyPage() {
     const sections = [

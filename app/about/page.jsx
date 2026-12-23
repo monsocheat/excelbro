@@ -8,7 +8,7 @@ export default function AboutPage() {
             <div className="py-5 px-4">
                 <div className="max-w-2xl mx-auto">
                     <span className="tag mb-3 inline-block">អំពីយើង</span>
-                    <h1 className="text-2xl font-bold text-gray-900 mb-6">អំពី Excel-bro ភាសារខ្មែរ</h1>
+                    <h1 className="text-2xl font-bold text-gray-900 mb-6">អំពី Excel-bro ភាសាខ្មែរ</h1>
                     <div className="flex flex-col gap-6 text-sm text-gray-600 leading-relaxed">
                         <p>Excel-bro ខ្មែរ គឺជាប្រភពធនធាន Excel ជាភាសាខ្មែរ ដែលបង្កើតឡើងដោយខ្ញុំបាទ <span className="font-bold">ហួរ សុជាតិ</span> ដើម្បីជួយបងប្អូនខ្មែររៀន Excel ដោយសេរី ងាយស្រួល ជាមួយឧទាហរណ៍ច្បាស់លាស់ ។</p>
                         <p>គ្រប់មាតិកាត្រូវបានសរសេរ និងបកប្រែជាភាសាខ្មែរ ដើម្បីឱ្យអ្នករៀន Excel ដោយស្រួល ដោយមិនចាំបាច់ ស្ទាត់ជំនាញភាសាអង់គ្លេសនោះទេ ។</p>

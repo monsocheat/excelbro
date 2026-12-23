@@ -5,15 +5,15 @@ import { table } from "node:console"
 import { title } from "node:process"
 
 export const meta = { 
-    tabTitle: 'មុខងារ VLOOKUP | Excel-bro ភាសារខ្មែរ',
+    tabTitle: 'មុខងារ VLOOKUP | Excel-bro ភាសាខ្មែរ',
     title:'មុខងារ VLOOKUP',
     tag: 'មុខងារ',
     description: `ប្រើ VLOOKUP នៅពេលដែលអ្នកត្រូវការស្វែងរកទិន្នន័យនៅក្នុងតារាង ឬចន្លោះទិន្នន័យ (Range) តាមជួរដេក។ 
     ឧទាហរណ៍៖ ស្វែងរកតម្លៃគ្រឿងបន្លាស់រថយន្តដោយផ្អែកលើលេខកូដគ្រឿងបន្លាស់ ឬស្វែងរកឈ្មោះបុគ្គលិកដោយផ្អែកលើអត្តសញ្ញាណប័ណ្ណ (ID) របស់ពួកគេ។'`,
-    keywords: ["មុខងារ VLOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    keywords: ["មុខងារ VLOOKUP","excel","excel-bro","Excel-bro ភាសាខ្មែរ"],
     authors: "Huor Socheat",
     creator:"Huor Socheat",
-    publisher:"Excel-bro ភាសារខ្មែរ",
+    publisher:"Excel-bro ភាសាខ្មែរ",
     openGraph:"",
     twitter:"",
 }

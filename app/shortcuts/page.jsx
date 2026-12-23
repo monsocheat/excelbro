@@ -1,7 +1,7 @@
 import PageShell from "../../components/PageShell"
 import DetailPage from "../../components/DetailPage"
 
-export const metadata = { title: 'បូតុងរហ័ស | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'បូតុងរហ័ស | Excel-bro ភាសាខ្មែរ' }
 
 export default function shortcutsPage() {
     return(

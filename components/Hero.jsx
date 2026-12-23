@@ -1,7 +1,7 @@
 
 import Link from 'next/link'
 
-const popularTopics = ['VLOOKUP', 'IF', 'SUMIF', 'INDEX MATCH', 'COUNTIF', 'PIVOT TABLE']
+const popularTopics = ['VLOOKUP', 'XLOOKUP', 'HLOOKUP', 'SEARCH', 'SUMPRODUCT', 'ADDRESS']
 
 export default function Hero() {
   return (

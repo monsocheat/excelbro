@@ -4,7 +4,7 @@ import { getArticleEntries, buildArticleMeta } from "../../lib/functions/getArti
 import PageShell from "../../components/PageShell"
 import ArticleListingPage from "../../components/ArticleListingPage"
 
-export const metadata = { title: 'អត្ថបទ Excel | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'អត្ថបទ Excel | Excel-bro ភាសាខ្មែរ' }
 
 async function getArticles() {
   const articlesDir = path.join(process.cwd(), 'app/articles')

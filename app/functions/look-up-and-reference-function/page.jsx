@@ -4,7 +4,7 @@ import { getArticleEntries, buildArticleMeta } from '../../../lib/functions/getA
 import PageShell from '../../../components/PageShell'
 import ListingPage from '../../../components/ListingPage'
 
-export const metadata = { title: 'ក្រុមមុខងារ LOOKUP | Excel-bro ភាសារខ្មែរ' }
+export const metadata = { title: 'ក្រុមមុខងារ LOOKUP | Excel-bro ភាសាខ្មែរ' }
 
 export const articleMeta = {
   tag: 'មុខងារ',

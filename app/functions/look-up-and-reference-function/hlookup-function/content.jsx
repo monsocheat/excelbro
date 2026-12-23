@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 export const meta = { 
-    tabTitle: 'មុខងារ HLOOKUP | Excel-bro ភាសារខ្មែរ',
+    tabTitle: 'មុខងារ HLOOKUP | Excel-bro ភាសាខ្មែរ',
     title:'មុខងារ HLOOKUP',
     tag: 'មុខងារ',
     description: 
@@ -13,10 +13,10 @@ export const meta = {
       className="text-blue-900 font-bold">VLOOKUP</Link> 
       នៅពេលដែលតម្លៃប្រៀបធៀបរបស់អ្នក ស្ថិតនៅក្នុងជួរឈរនៅផ្នែកខាងឆ្វេងនៃទិន្នន័យដែលអ្នកចង់ស្វែងរក។
     </>,
-    keywords: ["មុខងារ HLOOKUP","excel","excel-bro","Excel-bro ភាសារខ្មែរ"],
+    keywords: ["មុខងារ HLOOKUP","excel","excel-bro","Excel-bro ភាសាខ្មែរ"],
     authors: "Huor Socheat",
     creator:"Huor Socheat",
-    publisher:"Excel-bro ភាសារខ្មែរ",
+    publisher:"Excel-bro ភាសាខ្មែរ",
     openGraph:"",
     twitter:"",
 }
